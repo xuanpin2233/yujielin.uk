@@ -5,7 +5,7 @@
   "compatibility_date": "2026-10-19",
   "assets": {
     "directory": "./dist",
-    // 任何路径都显示施工中页面
+    // 任何路径都显示首页
     "not_found_handling": "single-page-application"
   }
 }

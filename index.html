@@ -58,7 +58,7 @@
       }
 
       * { box-sizing: border-box; }
-      html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+      html { -webkit-text-size-adjust: 100%; }
       body {
         margin: 0; min-height: 100vh;
         background: var(--page); color: var(--ink);
@@ -182,7 +182,7 @@
       .hint { margin: 22px 0 0; text-align: center; color: var(--ink-3); font-size: 12.5px; }
 
       /* ——— 下方内容 ——— */
-      section { padding-top: 52px; scroll-margin-top: 72px; }
+      section { scroll-margin-top: 72px; }
       .head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
       .head .disc { width: 36px; height: 36px; }
       h2 { margin: 0; font-weight: 700; font-size: 22px; letter-spacing: 0.01em; }
@@ -207,7 +207,7 @@
         width: 58%; height: 98px; border-radius: 14px 14px 0 0; background: var(--card);
         display: grid; place-items: center; box-shadow: var(--shadow-soft);
       }
-      .thumb .paper img { width: 72%; height: auto; }
+      .thumb .paper img { width: auto; height: 78px; max-width: 80%; object-fit: contain; }
       .tile .body { padding: 16px 20px 18px; }
       .tile b { display: block; font-weight: 700; font-size: 17px; }
       .tile p { margin: 4px 0 0; color: var(--ink-2); font-size: 14px; line-height: 1.6; }
@@ -239,7 +239,17 @@
       .btn .icon { width: 17px; height: 17px; }
       .btn:hover { opacity: 0.88; }
 
-      footer { margin-top: 64px; text-align: center; color: var(--ink-3); font-size: 12.5px; }
+      footer { margin-top: 56px; text-align: center; color: var(--ink-3); font-size: 12.5px; }
+
+
+      /* ——— 一页一页切换：点按钮只显示那一页，里面的东西依次浮上来 ——— */
+      .view { display: none; }
+      .view.on { display: block; }
+      .page { padding-top: 40px; min-height: 64vh; }
+      .head .back { width: 40px; height: 40px; margin-right: 2px; }
+      .rv { opacity: 0; }
+      .view.on .rv { animation: rise 0.62s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 70ms); }
+      @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 
       /* ——— 手机底部的浮动标签栏 ——— */
       .tabbar {
@@ -248,7 +258,7 @@
         gap: 4px; padding: 6px; border-radius: 999px; background: var(--card); box-shadow: var(--shadow);
       }
       .tabbar a {
-        width: 64px; height: 46px; display: grid; place-items: center; border-radius: 999px;
+        width: 58px; height: 46px; display: grid; place-items: center; border-radius: 999px;
         border: 1px solid transparent; text-decoration: none;
       }
       .tabbar a.on { background: var(--pill); border-color: var(--pill-line); }
@@ -269,6 +279,7 @@
       }
       @media (prefers-reduced-motion: reduce) {
         * { transition: none !important; scroll-behavior: auto !important; animation: none !important; }
+        .rv { opacity: 1; }
       }
     </style>
   </head>
@@ -276,6 +287,7 @@
     <!-- 图标都是这里自己画的：线条图标 + 粉色填充的双色小图标 -->
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
       <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h13M4 17h9" /></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" /></symbol>
       <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" /></symbol>
       <symbol id="i-pen" viewBox="0 0 24 24"><path d="M15 5l4 4L9 19H5v-4z" /><path d="M13 7l4 4" /></symbol>
       <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2" /><path d="m4.5 7 7.5 6 7.5-6" /></symbol>
@@ -288,9 +300,9 @@
     </svg>
 
     <aside class="rail" id="rail" aria-label="导航">
-      <a class="brand" href="#top"><span class="disc"><img src="/img/fish-12.png" alt="" /></span><b>白鱼</b></a>
+      <a class="brand" href="#"><span class="disc"><img src="/img/fish-12.png" alt="" /></span><b>白鱼</b></a>
       <nav class="nav">
-        <a class="on" href="#top"><svg class="duo"><use href="#d-home" /></svg><span>首页<small>yujielin.uk</small></span></a>
+        <a class="on" href="#"><svg class="duo"><use href="#d-home" /></svg><span>首页<small>yujielin.uk</small></span></a>
         <a href="#about"><svg class="duo"><use href="#d-user" /></svg>关于我</a>
         <a href="#now"><svg class="duo"><use href="#d-grid" /></svg>最近在做</a>
         <a href="#yubai"><svg class="duo"><use href="#d-star" /></svg>余白</a>
@@ -308,12 +320,13 @@
       <button class="round" id="menu" aria-label="打开导航" aria-controls="rail" aria-expanded="false">
         <svg class="icon"><use href="#i-menu" /></svg>
       </button>
-      <b>白鱼</b>
+      <b id="ptitle">白鱼</b>
       <a class="round" href="#letter" aria-label="写信"><svg class="icon"><use href="#i-pen" /></svg></a>
     </header>
 
     <main id="top">
       <div class="wrap">
+        <div class="view" data-view="home" data-title="首页">
         <div class="hero">
           <div class="koi">
             <picture>
@@ -344,8 +357,10 @@
           <p class="hint">点一下空白处，会荡开一圈水波</p>
         </div>
 
-        <section id="about">
-          <div class="head"><span class="disc"><img src="/img/fish-00.png" alt="" /></span><h2>关于我</h2><span class="note">草稿，之后再改</span></div>
+        </div>
+
+        <section class="view page" data-view="about" data-title="关于我">
+          <div class="head"><a class="round back" href="#" aria-label="回首页"><svg class="icon"><use href="#i-back" /></svg></a><span class="disc"><img src="/img/fish-00.png" alt="" /></span><h2>关于我</h2><span class="note">草稿，之后再改</span></div>
           <div class="card about">
             <p class="bubble">我是白鱼。</p>
             <p class="bubble me2">喜欢计算机和数学，也喜欢二次元，喜欢把生活记下来。</p>
@@ -353,10 +368,10 @@
           </div>
         </section>
 
-        <section id="now">
-          <div class="head"><span class="disc"><img src="/img/fish-11.png" alt="" /></span><h2>最近在做</h2><span class="note">会慢慢多起来</span></div>
+        <section class="view page" data-view="now" data-title="最近在做">
+          <div class="head"><a class="round back" href="#" aria-label="回首页"><svg class="icon"><use href="#i-back" /></svg></a><span class="disc"><img src="/img/fish-11.png" alt="" /></span><h2>最近在做</h2><span class="note">会慢慢多起来</span></div>
           <div class="grid">
-            <a class="tile" href="#top">
+            <a class="tile" href="#">
               <div class="thumb"><div class="paper"><img src="/img/fish-22.png" alt="" /></div></div>
               <div class="body"><b>这个网站</b><p>从头重新做一版主页，就是你正在看的这页。</p><div class="meta">2026 年 12 月</div></div>
             </a>
@@ -368,8 +383,8 @@
           </div>
         </section>
 
-        <section id="yubai">
-          <div class="head"><span class="disc"><img src="/img/fish-12.png" alt="" /></span><h2>余白</h2><span class="note">原创角色</span></div>
+        <section class="view page" data-view="yubai" data-title="余白">
+          <div class="head"><a class="round back" href="#" aria-label="回首页"><svg class="icon"><use href="#i-back" /></svg></a><span class="disc"><img src="/img/fish-12.png" alt="" /></span><h2>余白</h2><span class="note">原创角色</span></div>
           <div class="card yubai">
             <div class="stand"><div><img src="/img/fish-01.png" alt="" />立绘准备中</div></div>
             <div>
@@ -379,8 +394,8 @@
           </div>
         </section>
 
-        <section id="letter">
-          <div class="head"><span class="disc"><img src="/img/fish-22.png" alt="" /></span><h2>写信</h2></div>
+        <section class="view page" data-view="letter" data-title="写信">
+          <div class="head"><a class="round back" href="#" aria-label="回首页"><svg class="icon"><use href="#i-back" /></svg></a><span class="disc"><img src="/img/fish-22.png" alt="" /></span><h2>写信</h2></div>
           <div class="card letter">
             <p>有话想说，可以给我发邮件。</p>
             <a class="btn" href="mailto:email@yujielin.uk"><svg class="icon"><use href="#i-mail" /></svg>email@yujielin.uk</a>
@@ -392,9 +407,10 @@
     </main>
 
     <nav class="tabbar" aria-label="快捷导航">
-      <a class="on" href="#top" aria-label="首页"><svg class="duo"><use href="#d-home" /></svg></a>
+      <a class="on" href="#" aria-label="首页"><svg class="duo"><use href="#d-home" /></svg></a>
       <a href="#about" aria-label="关于我"><svg class="duo"><use href="#d-user" /></svg></a>
       <a href="#now" aria-label="最近在做"><svg class="duo"><use href="#d-grid" /></svg></a>
+      <a href="#yubai" aria-label="余白"><svg class="duo"><use href="#d-star" /></svg></a>
       <a href="#letter" aria-label="写信"><svg class="duo"><use href="#d-mail" /></svg></a>
     </nav>
 
@@ -443,20 +459,35 @@
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false) })
       })()
 
-      // 侧栏高亮当前看到的部分
+      // 一页一页切换：网址后面的 #about 这种决定显示哪一页，浏览器的返回键也能用
       ;(function () {
+        var views = document.querySelectorAll('.view')
         var links = document.querySelectorAll('.nav a, .tabbar a')
-        var ids = ['about', 'now', 'yubai', 'letter']
-        function mark() {
-          var cur = '#top'
-          ids.forEach(function (id) {
-            var el = document.getElementById(id)
-            if (el && el.getBoundingClientRect().top < window.innerHeight * 0.4) cur = '#' + id
+        // 给每页里要浮上来的东西编上顺序
+        views.forEach(function (v) {
+          var items = v.querySelectorAll('.koi, .badge, .greet, .composer, .chips, .hint, .head, .card, .grid > *')
+          items.forEach(function (el, i) { el.classList.add('rv'); el.style.setProperty('--i', i) })
+        })
+        function show() {
+          var name = location.hash.replace('#', '') || 'home'
+          var found = false
+          views.forEach(function (v) {
+            var on = v.dataset.view === name
+            if (on) found = true
+            v.classList.toggle('on', on)
           })
-          links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === cur) })
+          if (!found) { name = 'home'; views[0].classList.add('on') }
+          links.forEach(function (a) {
+            var target = a.getAttribute('href').replace('#', '') || 'home'
+            a.classList.toggle('on', target === name)
+          })
+          var cur = document.querySelector('.view.on')
+          var t = cur && cur.dataset.title
+          document.title = name === 'home' ? '白鱼' : t + ' · 白鱼'
+          window.scrollTo(0, 0)
         }
-        window.addEventListener('scroll', mark, { passive: true })
-        mark()
+        window.addEventListener('hashchange', show)
+        show()
       })()
 
       // 旧版主页装过离线缓存（Service Worker），这里把它清掉，老访客也能看到新页面

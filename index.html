@@ -5,239 +5,254 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>白鱼</title>
     <meta name="description" content="白鱼的个人主页" />
-    <meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#1f1e1b" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f8f7f5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1c1b19" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <style>
-      /* ——— 配色：米白纸面 + 暖灰字 + 一个点缀色（黑樱桃红）——— */
+      /* ——— 配色：浅灰米白底 + 白卡片 + 粉色点缀 + 酒红色的鱼 ——— */
       :root {
-        --page: #faf8f3;
-        --rail: #f3f0e8;
-        --card: #fffefa;
-        --ink: #23211d;
-        --ink-2: #625d54;
-        --ink-3: #958f84;
-        --line: #e6e1d6;
-        --line-strong: #d6d0c3;
-        --hover: rgba(35, 33, 29, 0.05);
-        --accent: #8c2f3c;
+        --page: #f8f7f5;
+        --rail: #ebe9e5;
+        --card: #ffffff;
+        --ink: #1f1e1c;
+        --ink-2: #5d5953;
+        --ink-3: #8f8a83;
+        --line: #e6e3de;
+        --pill: #dfddd8;
+        --pill-line: #8e8a84;
+        --hover: rgba(31, 30, 28, 0.05);
+        --duo: #f3c2d1;        /* 小图标里填的粉 */
+        --duo-ink: #3a2a2e;    /* 小图标的描边 */
+        --bubble: #f4c5d4;     /* 像聊天气泡的粉 */
+        --accent: #b03a52;
         --fish: #9e2a3c;
-        --accent-soft: rgba(140, 47, 60, 0.09);
-        --on-accent: #fffaf5;
-        --shadow: 0 1px 2px rgba(35, 33, 29, 0.04), 0 6px 24px rgba(35, 33, 29, 0.06);
-        --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Songti SC', 'Noto Serif SC',
-          'Source Han Serif SC', 'Noto Serif CJK SC', STSong, SimSun, serif;
+        --disc: #ffffff;       /* 装鱼的小圆片 */
+        --shadow: 0 1px 2px rgba(31, 30, 28, 0.05), 0 6px 22px rgba(31, 30, 28, 0.07);
+        --shadow-soft: 0 1px 2px rgba(31, 30, 28, 0.04), 0 3px 12px rgba(31, 30, 28, 0.05);
         --sans: system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
           'Noto Sans SC', sans-serif;
-        --radius: 18px;
-        --rail-w: 264px;
+        --rail-w: 272px;
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --page: #1f1e1b;
-          --rail: #1a1917;
-          --card: #272622;
-          --ink: #ede9e1;
-          --ink-2: #b2ab9f;
-          --ink-3: #847e73;
-          --line: #34322d;
-          --line-strong: #45423b;
-          --hover: rgba(237, 233, 225, 0.06);
-          --accent: #d9808c;
-          --fish: #c25a6c;
-          --accent-soft: rgba(217, 128, 140, 0.13);
-          --on-accent: #1f1e1b;
-          --shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 8px 28px rgba(0, 0, 0, 0.25);
+          --page: #1c1b19;
+          --rail: #232220;
+          --card: #292826;
+          --ink: #efece6;
+          --ink-2: #b6b0a6;
+          --ink-3: #868076;
+          --line: #353330;
+          --pill: #363431;
+          --pill-line: #8a857d;
+          --hover: rgba(239, 236, 230, 0.06);
+          --duo: #8a4558;
+          --duo-ink: #f1e6e8;
+          --bubble: #6b3343;
+          --accent: #e08a9c;
+          --fish: #d0687c;
+          --disc: #f3eeeb;
+          --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 26px rgba(0, 0, 0, 0.3);
+          --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.25), 0 4px 14px rgba(0, 0, 0, 0.22);
         }
       }
 
       * { box-sizing: border-box; }
       html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
       body {
-        margin: 0;
-        min-height: 100vh;
-        background: var(--page);
-        color: var(--ink);
-        font-family: var(--sans);
-        font-size: 15px;
-        line-height: 1.6;
+        margin: 0; min-height: 100vh;
+        background: var(--page); color: var(--ink);
+        font-family: var(--sans); font-size: 15px; line-height: 1.6;
         -webkit-font-smoothing: antialiased;
       }
       a { color: inherit; }
-      #pond { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
-      main, .topbar { position: relative; z-index: 1; }
+      img { display: block; }
+      #pond { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 30; pointer-events: none; }
       button, textarea { font: inherit; color: inherit; }
       .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-      .icon { width: 18px; height: 18px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.6;
+
+      /* 线条图标（按钮里用） */
+      .icon { width: 20px; height: 20px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.7;
         stroke-linecap: round; stroke-linejoin: round; }
+      /* 双色小图标：粉色填充 + 深色描边 */
+      .duo { width: 24px; height: 24px; flex: none; stroke: var(--duo-ink); stroke-width: 1.5;
+        stroke-linecap: round; stroke-linejoin: round; fill: none; }
+
+      /* 装小鱼的圆片 */
+      .disc { display: grid; place-items: center; border-radius: 50%; background: var(--disc); box-shadow: var(--shadow-soft); flex: none; }
+      .disc img { width: 84%; height: 84%; object-fit: contain; }
 
       /* ——— 左侧栏 ——— */
       .rail {
         position: fixed; inset: 0 auto 0 0; width: var(--rail-w);
         display: flex; flex-direction: column; gap: 4px;
-        padding: 14px 12px;
+        padding: 22px 16px 16px;
         background: var(--rail);
-        border-right: 1px solid var(--line);
         z-index: 20;
         transition: transform 0.25s ease;
       }
-      .brand {
-        display: flex; align-items: center; gap: 10px;
-        padding: 6px 10px 14px; text-decoration: none;
-      }
-      .brand img { width: 30px; height: 30px; }
-      .brand b { font-family: var(--serif); font-weight: 600; font-size: 21px; letter-spacing: 0.06em; }
+      .brand { display: flex; align-items: center; gap: 12px; padding: 4px 8px 18px; text-decoration: none;
+        border-bottom: 1px solid var(--pill); margin-bottom: 12px; }
+      .brand .disc { width: 38px; height: 38px; }
+      .brand b { font-weight: 600; font-size: 22px; letter-spacing: 0.02em; }
+      .nav { display: flex; flex-direction: column; gap: 4px; }
       .nav a {
-        display: flex; align-items: center; gap: 10px; width: 100%;
-        padding: 8px 10px; border-radius: 10px;
-        text-decoration: none; color: var(--ink); font-size: 14.5px;
+        display: flex; align-items: center; gap: 12px;
+        padding: 10px 14px; border-radius: 999px; border: 1px solid transparent;
+        text-decoration: none; color: var(--ink); font-size: 15.5px; font-weight: 500;
       }
       .nav a:hover { background: var(--hover); }
-      .nav a.on { background: var(--hover); font-weight: 500; }
-      .rail h3 {
-        margin: 18px 10px 6px; font-size: 12px; font-weight: 500; color: var(--ink-3); letter-spacing: 0.04em;
-      }
-      .recent a {
-        display: block; padding: 6px 10px; border-radius: 8px; text-decoration: none;
-        color: var(--ink-2); font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-      }
-      .recent a:hover { background: var(--hover); color: var(--ink); }
-      .me {
-        margin-top: auto; display: flex; align-items: center; gap: 10px;
-        padding: 10px; border-top: 1px solid var(--line);
-      }
+      .nav a.on { background: var(--pill); border-color: var(--pill-line); }
+      .nav small { display: block; color: var(--ink-3); font-size: 12px; font-weight: 400; line-height: 1.3; }
+      .me { margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 12px 8px 4px; }
       .avatar {
-        width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
-        background: var(--ink); color: var(--page); font-family: var(--serif); font-size: 15px;
+        width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+        background: var(--card); border: 1px solid var(--line); font-weight: 600; font-size: 14px;
       }
       .me small { display: block; color: var(--ink-3); font-size: 12px; line-height: 1.3; }
-      .me span { font-size: 14px; line-height: 1.3; }
+      .me span { font-size: 14px; line-height: 1.3; font-weight: 500; }
 
-      /* ——— 手机顶栏 ——— */
+      /* ——— 手机顶栏：几颗浮着的圆按钮 ——— */
       .topbar {
-        display: none; position: sticky; top: 0; z-index: 10 !important;
+        display: none; position: sticky; top: 0; z-index: 10;
         align-items: center; justify-content: space-between;
-        padding: 10px 14px; padding-top: max(10px, env(safe-area-inset-top));
-        background: var(--page);
+        padding: 12px 14px; padding-top: max(12px, env(safe-area-inset-top));
+        background: linear-gradient(var(--page) 70%, transparent);
       }
-      .topbar b { font-family: var(--serif); font-weight: 600; font-size: 18px; letter-spacing: 0.06em; }
-      .iconbtn {
-        width: 36px; height: 36px; display: grid; place-items: center;
-        border: 0; border-radius: 10px; background: none; cursor: pointer; color: var(--ink);
+      .topbar b { font-weight: 600; font-size: 18px; }
+      .round {
+        width: 46px; height: 46px; display: grid; place-items: center;
+        border: 0; border-radius: 50%; background: var(--card); box-shadow: var(--shadow-soft);
+        cursor: pointer; color: var(--ink); text-decoration: none;
       }
-      .iconbtn:hover { background: var(--hover); }
       .scrim { display: none; }
 
       /* ——— 主区域 ——— */
-      main { margin-left: var(--rail-w); padding: 0 28px 80px; }
-      .wrap { max-width: 760px; margin: 0 auto; }
-      .hero { min-height: 72vh; display: flex; flex-direction: column; justify-content: center; padding-top: 40px; }
+      main { position: relative; margin-left: var(--rail-w); padding: 0 28px 80px; }
+      .wrap { max-width: 720px; margin: 0 auto; }
+      .hero { min-height: 82vh; display: flex; flex-direction: column; justify-content: center; padding: 36px 0 20px; }
+      .koi { align-self: center; width: min(440px, 86%); margin: 0 0 6px; }
+      .koi img { width: 100%; height: auto; animation: drift 7s ease-in-out infinite; transform-origin: 40% 50%; }
+      @keyframes drift {
+        0%, 100% { transform: translateY(0) rotate(0deg); }
+        50% { transform: translateY(-8px) rotate(-1.2deg); }
+      }
       .badge {
         align-self: center; display: inline-flex; align-items: center; gap: 7px;
-        padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line);
-        background: var(--card); color: var(--ink-2); font-size: 12.5px; margin-bottom: 22px;
+        padding: 5px 13px; border-radius: 999px; background: var(--card); box-shadow: var(--shadow-soft);
+        color: var(--ink-2); font-size: 12.5px; margin-bottom: 18px;
       }
       .badge i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
       .greet {
-        display: flex; align-items: center; justify-content: center; gap: 14px;
-        margin: 0 0 26px; text-align: center;
-        font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 5.2vw, 42px);
-        line-height: 1.2; letter-spacing: 0.01em;
-        text-shadow: 0 0 10px var(--page), 0 0 22px var(--page);
+        margin: 0 0 24px; text-align: center;
+        font-weight: 600; font-size: clamp(26px, 5vw, 36px); line-height: 1.25; letter-spacing: 0.01em;
       }
-      .greet svg { width: 0.95em; height: 0.95em; color: var(--accent); flex: none; }
 
       .composer {
-        background: var(--card); border: 1px solid var(--line); border-radius: 22px;
-        box-shadow: var(--shadow); padding: 14px 14px 10px 18px;
-        transition: border-color 0.2s;
+        display: flex; align-items: flex-end; gap: 10px;
+        background: var(--card); border-radius: 30px; box-shadow: var(--shadow);
+        padding: 10px 10px 10px 22px;
       }
-      .composer:focus-within { border-color: var(--line-strong); }
+      .composer .grow { flex: 1; min-width: 0; padding: 6px 0 2px; }
       .composer textarea {
-        display: block; width: 100%; min-height: 56px; max-height: 220px; resize: none;
-        border: 0; outline: 0; background: none; font-size: 16px; line-height: 1.55; padding: 4px 0;
+        display: block; width: 100%; min-height: 28px; max-height: 220px; resize: none;
+        border: 0; outline: 0; background: none; font-size: 16px; line-height: 1.6; padding: 0;
       }
       .composer textarea::placeholder { color: var(--ink-3); }
-      .composer-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px; }
-      .to { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-3); font-size: 13px; }
-      .to .icon { width: 15px; height: 15px; }
+      .to { display: flex; align-items: center; gap: 6px; margin-top: 4px; color: var(--ink-3); font-size: 12.5px; }
+      .to .icon { width: 14px; height: 14px; }
       .send {
-        width: 34px; height: 34px; border-radius: 10px; border: 0; cursor: pointer;
-        display: grid; place-items: center; background: var(--accent); color: var(--on-accent);
+        width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer; flex: none;
+        display: grid; place-items: center; background: var(--ink); color: var(--page);
         transition: opacity 0.2s, transform 0.1s;
       }
-      .send:disabled { opacity: 0.35; cursor: default; }
+      .send:disabled { opacity: 0.22; cursor: default; }
       .send:not(:disabled):active { transform: scale(0.94); }
-      .send .icon { stroke-width: 2; }
+      .send .icon { stroke-width: 2.1; }
 
-      .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 18px; }
+      .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 20px; }
       .chip {
-        display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px;
-        border: 1px solid var(--line); border-radius: 10px;
-        color: var(--ink-2); font-size: 14px; text-decoration: none;
-        transition: background 0.15s, color 0.15s;
+        display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px 8px 12px;
+        border-radius: 999px; background: var(--card); box-shadow: var(--shadow-soft);
+        color: var(--ink); font-size: 14.5px; font-weight: 500; text-decoration: none;
+        transition: transform 0.15s;
       }
-      .chip:hover { background: var(--card); color: var(--ink); }
-      .chip .icon { width: 16px; height: 16px; }
+      .chip:hover { transform: translateY(-1px); }
+      .chip .duo { width: 20px; height: 20px; }
       .hint { margin: 22px 0 0; text-align: center; color: var(--ink-3); font-size: 12.5px; }
-      .chip, .badge { background: color-mix(in srgb, var(--page) 70%, transparent); }
 
       /* ——— 下方内容 ——— */
-      section { padding-top: 56px; scroll-margin-top: 64px; }
-      .head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px; }
-      h2 { margin: 0; font-family: var(--serif); font-weight: 500; font-size: 23px; letter-spacing: 0.02em; }
-      .head span { color: var(--ink-3); font-size: 13px; }
-      .card {
-        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-        padding: 22px 24px;
+      section { padding-top: 52px; scroll-margin-top: 72px; }
+      .head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+      .head .disc { width: 36px; height: 36px; }
+      h2 { margin: 0; font-weight: 700; font-size: 22px; letter-spacing: 0.01em; }
+      .head .note { margin-left: auto; color: var(--ink-3); font-size: 13px; }
+      .card { background: var(--card); border-radius: 26px; padding: 22px 24px; box-shadow: var(--shadow-soft); }
+      .about .bubble {
+        display: inline-block; max-width: 92%; padding: 12px 18px; border-radius: 22px;
+        background: var(--rail); font-size: 16px; line-height: 1.7; margin: 0 0 8px;
       }
-      .about p { margin: 0 0 10px; font-family: var(--serif); font-size: 17px; line-height: 1.85; }
-      .about p:last-of-type { margin: 0; }
+      .about .bubble.me2 { background: var(--bubble); margin-left: auto; display: block; width: fit-content; }
       .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-      .tag { padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 13px; }
+      .tag { padding: 3px 12px; border-radius: 999px; background: var(--page); border: 1px solid var(--line); color: var(--ink-2); font-size: 13px; }
 
-      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
       .tile {
-        display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius);
+        display: flex; flex-direction: column; border-radius: 26px; border: 1px solid var(--line);
         background: var(--card); overflow: hidden; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s;
       }
       a.tile:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
-      .thumb {
-        aspect-ratio: 16 / 10; display: grid; place-items: center;
-        background:
-          radial-gradient(120% 80% at 20% 0%, var(--accent-soft), transparent 60%),
-          repeating-linear-gradient(135deg, transparent 0 11px, var(--hover) 11px 12px),
-          var(--rail);
-        color: var(--ink-3);
+      .thumb { height: 128px; display: grid; place-items: end center; background: #f7d9d4; }
+      .thumb .paper {
+        width: 58%; height: 98px; border-radius: 14px 14px 0 0; background: var(--card);
+        display: grid; place-items: center; box-shadow: var(--shadow-soft);
       }
-      .thumb .icon { width: 40px; height: 40px; stroke-width: 1.2; }
-      .tile .body { padding: 14px 16px 16px; }
-      .tile b { display: block; font-weight: 500; font-size: 15px; }
-      .tile p { margin: 4px 0 0; color: var(--ink-2); font-size: 13.5px; line-height: 1.55; }
-      .tile .meta { margin-top: 10px; color: var(--ink-3); font-size: 12px; }
+      .thumb .paper img { width: 72%; height: auto; }
+      .tile .body { padding: 16px 20px 18px; }
+      .tile b { display: block; font-weight: 700; font-size: 17px; }
+      .tile p { margin: 4px 0 0; color: var(--ink-2); font-size: 14px; line-height: 1.6; }
+      .tile .meta { margin-top: 10px; color: var(--ink-3); font-size: 12.5px; }
+      .empty {
+        border: 1.5px dashed var(--pill); border-radius: 26px; padding: 24px 18px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 4px;
+        color: var(--ink-2); font-size: 14px;
+      }
+      .empty b { color: var(--ink); font-weight: 600; font-size: 15.5px; }
+      .empty .duo { width: 40px; height: 40px; margin-bottom: 6px; }
 
       /* 余白的位置：以后放立绘 */
-      .yubai { display: grid; grid-template-columns: 200px 1fr; gap: 22px; align-items: center; }
+      .yubai { display: grid; grid-template-columns: 190px 1fr; gap: 22px; align-items: center; }
       .stand {
-        aspect-ratio: 3 / 4; border-radius: 16px; border: 1.5px dashed var(--line-strong);
+        aspect-ratio: 3 / 4; border-radius: 20px; border: 1.5px dashed var(--pill);
         display: grid; place-items: center; text-align: center; color: var(--ink-3); font-size: 13px;
-        background: radial-gradient(90% 70% at 50% 100%, var(--accent-soft), transparent 70%);
       }
-      .stand img { width: 72px; height: 72px; margin-bottom: 6px; opacity: 0.85; }
-      .yubai h3 { margin: 0 0 6px; font-family: var(--serif); font-weight: 500; font-size: 20px; }
+      .stand img { width: 108px; height: auto; margin: 0 auto 8px; }
+      .yubai h3 { margin: 0 0 6px; font-weight: 700; font-size: 19px; }
       .yubai p { margin: 0; color: var(--ink-2); }
 
       .letter { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-      .letter p { margin: 0; color: var(--ink-2); }
+      .letter p { margin: 0; padding: 10px 16px; border-radius: 20px; background: var(--bubble); }
       .btn {
-        display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 10px;
-        background: var(--ink); color: var(--page); text-decoration: none; font-size: 14px;
+        display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 999px;
+        background: var(--ink); color: var(--page); text-decoration: none; font-size: 14.5px; font-weight: 500;
       }
-      .btn .icon { width: 16px; height: 16px; }
+      .btn .icon { width: 17px; height: 17px; }
       .btn:hover { opacity: 0.88; }
 
       footer { margin-top: 64px; text-align: center; color: var(--ink-3); font-size: 12.5px; }
+
+      /* ——— 手机底部的浮动标签栏 ——— */
+      .tabbar {
+        display: none; position: fixed; z-index: 12; left: 50%; transform: translateX(-50%);
+        bottom: max(14px, env(safe-area-inset-bottom));
+        gap: 4px; padding: 6px; border-radius: 999px; background: var(--card); box-shadow: var(--shadow);
+      }
+      .tabbar a {
+        width: 64px; height: 46px; display: grid; place-items: center; border-radius: 999px;
+        border: 1px solid transparent; text-decoration: none;
+      }
+      .tabbar a.on { background: var(--pill); border-color: var(--pill-line); }
+      .tabbar .duo { width: 24px; height: 24px; }
 
       /* ——— 手机 ——— */
       @media (max-width: 860px) {
@@ -245,113 +260,118 @@
         body.open .rail { transform: none; box-shadow: 0 0 40px rgba(0, 0, 0, 0.18); }
         body.open .scrim { display: block; position: fixed; inset: 0; z-index: 15; background: rgba(0, 0, 0, 0.25); }
         .topbar { display: flex; }
-        main { margin-left: 0; padding: 0 16px 64px; }
-        .hero { min-height: calc(100svh - 120px); padding-top: 0; }
+        .tabbar { display: flex; }
+        main { margin-left: 0; padding: 0 16px 120px; }
+        .hero { min-height: calc(100svh - 150px); padding-top: 0; }
         .yubai { grid-template-columns: 1fr; }
-        .stand { max-width: 200px; }
+        .stand { max-width: 190px; }
         .card { padding: 18px; }
       }
       @media (prefers-reduced-motion: reduce) {
-        * { transition: none !important; scroll-behavior: auto !important; }
+        * { transition: none !important; scroll-behavior: auto !important; animation: none !important; }
       }
     </style>
   </head>
   <body>
-    <!-- 图标都是这里手画的简单线条 -->
+    <!-- 图标都是这里自己画的：线条图标 + 粉色填充的双色小图标 -->
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
-      <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z" /></symbol>
-      <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5" /><path d="M5 20c1-3.6 3.7-5.5 7-5.5s6 1.9 7 5.5" /></symbol>
-      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5" /><rect x="13" y="4" width="7" height="7" rx="1.5" /><rect x="4" y="13" width="7" height="7" rx="1.5" /><rect x="13" y="13" width="7" height="7" rx="1.5" /></symbol>
-      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6" /></symbol>
-      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2" /><path d="m4.5 7 7.5 6 7.5-6" /></symbol>
-      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10" /></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h13M4 17h9" /></symbol>
       <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" /></symbol>
       <symbol id="i-pen" viewBox="0 0 24 24"><path d="M15 5l4 4L9 19H5v-4z" /><path d="M13 7l4 4" /></symbol>
-      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2" /><path d="m4.5 7 7.5 6 7.5-6" /></symbol>
+      <symbol id="d-home" viewBox="0 0 24 24"><path style="fill: var(--duo)" d="M5 10.5 12 4.5l7 6V19a1 1 0 0 1-1 1h-3.5v-5.5h-5V20H6a1 1 0 0 1-1-1z" /><path d="M3.5 11.8 12 4.5l8.5 7.3M5 10.5V19a1 1 0 0 0 1 1h3.5v-5.5h5V20H18a1 1 0 0 0 1-1v-8.5" /></symbol>
+      <symbol id="d-user" viewBox="0 0 24 24"><path style="fill: var(--duo)" d="M5 20c.9-3.7 3.6-5.6 7-5.6s6.1 1.9 7 5.6z" /><circle style="fill: var(--duo)" cx="12" cy="8.3" r="3.6" /><circle cx="12" cy="8.3" r="3.6" /><path d="M5 20c.9-3.7 3.6-5.6 7-5.6s6.1 1.9 7 5.6z" /></symbol>
+      <symbol id="d-grid" viewBox="0 0 24 24"><rect style="fill: var(--duo)" x="4" y="4" width="7" height="7" rx="1.6" /><rect x="4" y="4" width="7" height="7" rx="1.6" /><rect x="13" y="4" width="7" height="7" rx="1.6" /><rect x="4" y="13" width="7" height="7" rx="1.6" /><rect style="fill: var(--duo)" x="13" y="13" width="7" height="7" rx="1.6" /><rect x="13" y="13" width="7" height="7" rx="1.6" /></symbol>
+      <symbol id="d-star" viewBox="0 0 24 24"><path style="fill: var(--duo)" d="M12 3.5c.7 4.6 2.6 6.9 7.5 8.5-4.9 1.6-6.8 3.9-7.5 8.5-.7-4.6-2.6-6.9-7.5-8.5 4.9-1.6 6.8-3.9 7.5-8.5z" /><path d="M12 3.5c.7 4.6 2.6 6.9 7.5 8.5-4.9 1.6-6.8 3.9-7.5 8.5-.7-4.6-2.6-6.9-7.5-8.5 4.9-1.6 6.8-3.9 7.5-8.5z" /><path d="M19 3.5v3M17.5 5h3" /></symbol>
+      <symbol id="d-mail" viewBox="0 0 24 24"><rect style="fill: var(--duo)" x="3.5" y="5.5" width="17" height="13" rx="2" /><rect x="3.5" y="5.5" width="17" height="13" rx="2" /><path d="m4.5 7 7.5 6 7.5-6" /><path d="M14.5 3.5l2 2 4-4" /></symbol>
+      <symbol id="d-plus" viewBox="0 0 40 40"><rect style="fill: var(--duo)" x="9" y="7" width="20" height="26" rx="2" /><rect x="9" y="7" width="20" height="26" rx="2" /><path d="M13.5 14h11M13.5 19h11M13.5 24h6" /><path d="M29 26v8M25 30h8" /></symbol>
     </svg>
 
     <aside class="rail" id="rail" aria-label="导航">
-      <a class="brand" href="#top"><img src="/mark.png" alt="" /><b>白鱼</b></a>
+      <a class="brand" href="#top"><span class="disc"><img src="/img/fish-12.png" alt="" /></span><b>白鱼</b></a>
       <nav class="nav">
-        <a class="on" href="#top"><svg class="icon"><use href="#i-home" /></svg>首页</a>
-        <a href="#about"><svg class="icon"><use href="#i-user" /></svg>关于我</a>
-        <a href="#now"><svg class="icon"><use href="#i-grid" /></svg>最近在做</a>
-        <a href="#yubai"><svg class="icon"><use href="#i-spark" /></svg>余白</a>
-        <a href="#letter"><svg class="icon"><use href="#i-mail" /></svg>写信</a>
+        <a class="on" href="#top"><svg class="duo"><use href="#d-home" /></svg><span>首页<small>yujielin.uk</small></span></a>
+        <a href="#about"><svg class="duo"><use href="#d-user" /></svg>关于我</a>
+        <a href="#now"><svg class="duo"><use href="#d-grid" /></svg>最近在做</a>
+        <a href="#yubai"><svg class="duo"><use href="#d-star" /></svg>余白</a>
+        <a href="#letter"><svg class="duo"><use href="#d-mail" /></svg>写信</a>
       </nav>
-      <h3>最近</h3>
-      <div class="recent">
-        <a href="#now">新主页施工中</a>
-      </div>
       <div class="me">
         <div class="avatar" aria-hidden="true">鱼</div>
-        <div><span>白鱼</span><small>yujielin.uk</small></div>
+        <div><span>白鱼</span><small>新主页慢慢搭建中</small></div>
       </div>
     </aside>
     <div class="scrim" id="scrim"></div>
     <canvas id="pond" aria-hidden="true"></canvas>
 
     <header class="topbar">
-      <button class="iconbtn" id="menu" aria-label="打开导航" aria-controls="rail" aria-expanded="false">
+      <button class="round" id="menu" aria-label="打开导航" aria-controls="rail" aria-expanded="false">
         <svg class="icon"><use href="#i-menu" /></svg>
       </button>
       <b>白鱼</b>
-      <a class="iconbtn" href="#letter" aria-label="写信"><svg class="icon"><use href="#i-pen" /></svg></a>
+      <a class="round" href="#letter" aria-label="写信"><svg class="icon"><use href="#i-pen" /></svg></a>
     </header>
 
     <main id="top">
       <div class="wrap">
         <div class="hero">
+          <div class="koi">
+            <picture>
+              <source srcset="/img/hero-fish.webp" type="image/webp" />
+              <img src="/img/hero-fish.png" alt="一条白身子、酒红色长鳍的小鱼" width="1100" height="534" />
+            </picture>
+          </div>
           <span class="badge"><i></i>新主页慢慢搭建中</span>
           <h1 class="greet"><span id="hello">你好，这里是白鱼</span></h1>
 
           <form class="composer" id="note">
-            <label for="msg" class="sr">留言</label>
-            <textarea id="msg" rows="2" placeholder="想对白鱼说点什么？"></textarea>
-            <div class="composer-row">
+            <div class="grow">
+              <label for="msg" class="sr">留言</label>
+              <textarea id="msg" rows="1" placeholder="想对白鱼说点什么？"></textarea>
               <span class="to"><svg class="icon"><use href="#i-mail" /></svg>会寄到 email@yujielin.uk</span>
-              <button class="send" type="submit" aria-label="发送" disabled>
-                <svg class="icon"><use href="#i-up" /></svg>
-              </button>
             </div>
+            <button class="send" type="submit" aria-label="发送" disabled>
+              <svg class="icon"><use href="#i-up" /></svg>
+            </button>
           </form>
 
           <div class="chips">
-            <a class="chip" href="#about"><svg class="icon"><use href="#i-user" /></svg>关于我</a>
-            <a class="chip" href="#now"><svg class="icon"><use href="#i-grid" /></svg>最近在做</a>
-            <a class="chip" href="#yubai"><svg class="icon"><use href="#i-spark" /></svg>看板娘余白</a>
-            <a class="chip" href="#letter"><svg class="icon"><use href="#i-mail" /></svg>写信</a>
+            <a class="chip" href="#about"><svg class="duo"><use href="#d-user" /></svg>关于我</a>
+            <a class="chip" href="#now"><svg class="duo"><use href="#d-grid" /></svg>最近在做</a>
+            <a class="chip" href="#yubai"><svg class="duo"><use href="#d-star" /></svg>看板娘余白</a>
+            <a class="chip" href="#letter"><svg class="duo"><use href="#d-mail" /></svg>写信</a>
           </div>
-          <p class="hint">轻点空白处，鱼会被吓跑</p>
+          <p class="hint">点一下空白处，会荡开一圈水波</p>
         </div>
 
         <section id="about">
-          <div class="head"><h2>关于我</h2><span>草稿，之后再改</span></div>
+          <div class="head"><span class="disc"><img src="/img/fish-00.png" alt="" /></span><h2>关于我</h2><span class="note">草稿，之后再改</span></div>
           <div class="card about">
-            <p>我是白鱼。</p>
-            <p>喜欢计算机和数学，也喜欢二次元，喜欢把生活记下来。</p>
+            <p class="bubble">我是白鱼。</p>
+            <p class="bubble me2">喜欢计算机和数学，也喜欢二次元，喜欢把生活记下来。</p>
             <div class="tags"><span class="tag">计算机</span><span class="tag">数学</span><span class="tag">二次元</span><span class="tag">记录</span></div>
           </div>
         </section>
 
         <section id="now">
-          <div class="head"><h2>最近在做</h2><span>会慢慢多起来</span></div>
+          <div class="head"><span class="disc"><img src="/img/fish-11.png" alt="" /></span><h2>最近在做</h2><span class="note">会慢慢多起来</span></div>
           <div class="grid">
             <a class="tile" href="#top">
-              <div class="thumb"><svg class="icon"><use href="#i-home" /></svg></div>
+              <div class="thumb"><div class="paper"><img src="/img/fish-22.png" alt="" /></div></div>
               <div class="body"><b>这个网站</b><p>从头重新做一版主页，就是你正在看的这页。</p><div class="meta">2026 年 12 月</div></div>
             </a>
-            <div class="tile">
-              <div class="thumb"><svg class="icon"><use href="#i-plus" /></svg></div>
-              <div class="body"><b>还没想好</b><p>留个位置给下一件事。</p><div class="meta">待定</div></div>
+            <div class="empty">
+              <svg class="duo" viewBox="0 0 40 40"><use href="#d-plus" /></svg>
+              <b>还没想好</b>
+              <span>留个位置给下一件事。</span>
             </div>
           </div>
         </section>
 
         <section id="yubai">
-          <div class="head"><h2>余白</h2><span>原创角色</span></div>
+          <div class="head"><span class="disc"><img src="/img/fish-12.png" alt="" /></span><h2>余白</h2><span class="note">原创角色</span></div>
           <div class="card yubai">
-            <div class="stand"><div><img src="/mark.png" alt="" /><br />立绘准备中</div></div>
+            <div class="stand"><div><img src="/img/fish-01.png" alt="" />立绘准备中</div></div>
             <div>
               <h3>余白</h3>
               <p>我设计的原创角色。等画好了，就放在这里。</p>
@@ -360,7 +380,7 @@
         </section>
 
         <section id="letter">
-          <div class="head"><h2>写信</h2></div>
+          <div class="head"><span class="disc"><img src="/img/fish-22.png" alt="" /></span><h2>写信</h2></div>
           <div class="card letter">
             <p>有话想说，可以给我发邮件。</p>
             <a class="btn" href="mailto:email@yujielin.uk"><svg class="icon"><use href="#i-mail" /></svg>email@yujielin.uk</a>
@@ -371,7 +391,14 @@
       </div>
     </main>
 
-    <script src="/fish.js" defer></script>
+    <nav class="tabbar" aria-label="快捷导航">
+      <a class="on" href="#top" aria-label="首页"><svg class="duo"><use href="#d-home" /></svg></a>
+      <a href="#about" aria-label="关于我"><svg class="duo"><use href="#d-user" /></svg></a>
+      <a href="#now" aria-label="最近在做"><svg class="duo"><use href="#d-grid" /></svg></a>
+      <a href="#letter" aria-label="写信"><svg class="duo"><use href="#d-mail" /></svg></a>
+    </nav>
+
+    <script src="/fx.js" defer></script>
     <script>
       // 按北京时间换问候语
       ;(function () {
@@ -418,7 +445,7 @@
 
       // 侧栏高亮当前看到的部分
       ;(function () {
-        var links = document.querySelectorAll('.nav a')
+        var links = document.querySelectorAll('.nav a, .tabbar a')
         var ids = ['about', 'now', 'yubai', 'letter']
         function mark() {
           var cur = '#top'

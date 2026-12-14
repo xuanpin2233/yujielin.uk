@@ -3,5 +3,6 @@ import { cpSync, mkdirSync, rmSync } from 'node:fs'
 
 rmSync('dist', { recursive: true, force: true })
 mkdirSync('dist')
-for (const file of ['index.html', 'favicon.png', 'apple-touch-icon.png', 'mark.png', 'fish.js', 'sw.js', 'robots.txt']) cpSync(file, `dist/${file}`)
+for (const file of ['index.html', 'favicon.png', 'apple-touch-icon.png', 'fx.js', 'sw.js', 'robots.txt']) cpSync(file, `dist/${file}`)
+cpSync('img', 'dist/img', { recursive: true })
 console.log('dist ready')

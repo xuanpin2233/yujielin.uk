@@ -258,11 +258,20 @@
         gap: 4px; padding: 6px; border-radius: 999px; background: var(--card); box-shadow: var(--shadow);
       }
       .tabbar a {
+        position: relative; z-index: 1;
         width: 58px; height: 46px; display: grid; place-items: center; border-radius: 999px;
-        border: 1px solid transparent; text-decoration: none;
+        text-decoration: none; -webkit-tap-highlight-color: transparent;
       }
-      .tabbar a.on { background: var(--pill); border-color: var(--pill-line); }
-      .tabbar .duo { width: 24px; height: 24px; }
+      .tabbar .duo { width: 24px; height: 24px; transition: transform 0.3s ease; }
+      .tabbar a.on .duo { animation: pop 0.42s cubic-bezier(0.3, 1.6, 0.5, 1); }
+      @keyframes pop { 0% { transform: scale(0.82); } 100% { transform: scale(1); } }
+      /* 选中的那块是单独一层，切换时滑到新位置 */
+      .tab-ind {
+        position: absolute; z-index: 0; top: 6px; left: 0; width: 58px; height: 46px; border-radius: 999px;
+        background: var(--pill); border: 1px solid var(--pill-line); box-sizing: border-box;
+        transition: transform 0.42s cubic-bezier(0.3, 1.25, 0.4, 1);
+      }
+      .tab-ind.instant { transition: none; }
 
       /* ——— 手机 ——— */
       @media (max-width: 860px) {
@@ -407,6 +416,7 @@
     </main>
 
     <nav class="tabbar" aria-label="快捷导航">
+      <span class="tab-ind instant" aria-hidden="true"></span>
       <a class="on" href="#" aria-label="首页"><svg class="duo"><use href="#d-home" /></svg></a>
       <a href="#about" aria-label="关于我"><svg class="duo"><use href="#d-user" /></svg></a>
       <a href="#now" aria-label="最近在做"><svg class="duo"><use href="#d-grid" /></svg></a>
@@ -481,6 +491,13 @@
             var target = a.getAttribute('href').replace('#', '') || 'home'
             a.classList.toggle('on', target === name)
           })
+          // 底栏选中块滑到当前那一格
+          var ind = document.querySelector('.tab-ind')
+          var act = document.querySelector('.tabbar a.on')
+          if (ind && act) {
+            ind.style.transform = 'translateX(' + act.offsetLeft + 'px)'
+            if (ind.classList.contains('instant')) requestAnimationFrame(function () { requestAnimationFrame(function () { ind.classList.remove('instant') }) })
+          }
           var cur = document.querySelector('.view.on')
           var t = cur && cur.dataset.title
           document.title = name === 'home' ? '白鱼' : t + ' · 白鱼'

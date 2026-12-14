@@ -19,7 +19,7 @@
   var running = false
   var lastT = 0
 
-  var RIPPLE_MS = 1800
+  var RIPPLE_MS = 850
   var TRAIL_MS = 520
 
   function readColors() {
@@ -62,10 +62,10 @@
     for (var r = 0; r < ripples.length; r++) {
       var rp = ripples[r], q = rp.life / RIPPLE_MS
       for (var n = 0; n < 3; n++) {
-        var qq = q - n * 0.14
+        var qq = q - n * 0.12
         if (qq <= 0) continue
         ctx.beginPath()
-        ctx.arc(rp.x, rp.y, 4 + qq * 90, 0, Math.PI * 2)
+        ctx.arc(rp.x, rp.y, 4 + qq * 72, 0, Math.PI * 2)
         ctx.strokeStyle = rc((dark ? 0.4 : 0.28) * (1 - qq) * (1 - qq))
         ctx.lineWidth = 1
         ctx.stroke()

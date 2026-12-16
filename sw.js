@@ -1,13 +1,18 @@
-// 旧版主页的 Service Worker 换成这个：装上后清空缓存、注销自己，再刷新打开的页面
-self.addEventListener('install', () => self.skipWaiting())
+// 只在旧版 BA 主页的 Service Worker 升级时清理它自己的缓存。
+const legacyCaches = new Set([
+  'music-api-cache', 'cdn-cache', 'l2d-meta-cache',
+  'static-assets-cache', 'static-assets-cache-v2'
+])
+self.addEventListener('install', (event) => event.waitUntil(self.skipWaiting()))
 self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    (async () => {
+  event.waitUntil((async () => {
+    try {
       const keys = await caches.keys()
-      await Promise.all(keys.map((k) => caches.delete(k)))
+      const owned = keys.filter((key) => legacyCaches.has(key) ||
+        (key.startsWith('workbox-precache-') && key.endsWith('-' + self.registration.scope)))
+      await Promise.all(owned.map((key) => caches.delete(key)))
+    } finally {
       await self.registration.unregister()
-      const clients = await self.clients.matchAll({ type: 'window' })
-      clients.forEach((c) => c.navigate(c.url))
-    })()
-  )
+    }
+  })())
 })

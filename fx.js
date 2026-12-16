@@ -6,6 +6,7 @@
   var canvas = document.getElementById('pond')
   if (!canvas || !canvas.getContext) return
   var ctx = canvas.getContext('2d')
+  if (!ctx) return
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
   var darkQ = window.matchMedia('(prefers-color-scheme: dark)')
 
@@ -33,7 +34,9 @@
   function rand(a, b) { return a + Math.random() * (b - a) }
 
   function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2)
+    var ratio = Math.min(window.devicePixelRatio || 1, 2)
+    if (W === window.innerWidth && H === window.innerHeight && dpr === ratio) return
+    dpr = ratio
     W = window.innerWidth
     H = window.innerHeight
     canvas.width = Math.round(W * dpr)
@@ -112,18 +115,26 @@
     step(dt, now)
     render(now)
     if (busy() && !document.hidden) requestAnimationFrame(loop)
-    else { running = false; render(now) }
+    else running = false
   }
   function kick() {
     if (running) return
+    resize()
     running = true
     lastT = 0
     requestAnimationFrame(loop)
   }
 
   readColors()
-  resize()
-  window.addEventListener('resize', resize)
+  // 初次互动时才分配全屏画布，空闲时无需跟随地址栏或键盘更新尺寸。
+  window.addEventListener('resize', function () { if (running) resize() })
+  function reset() {
+    if (!busy()) return
+    ripples.length = trail.length = bubbles.length = trailDist = 0
+    ctx.clearRect(0, 0, W, H)
+  }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) reset() })
+  if (reduce.addEventListener) reduce.addEventListener('change', function () { if (reduce.matches) reset() })
   if (darkQ.addEventListener) darkQ.addEventListener('change', readColors)
 
   // 鼠标拖尾（只对鼠标，手指和触控笔不画）

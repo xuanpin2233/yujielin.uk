@@ -17,7 +17,7 @@
         --card: #ffffff;
         --ink: #1f1e1c;
         --ink-2: #5d5953;
-        --ink-3: #8f8a83;
+        --ink-3: #716b64;
         --line: #e6e3de;
         --pill: #dfddd8;
         --pill-line: #8e8a84;
@@ -41,7 +41,7 @@
           --card: #292826;
           --ink: #efece6;
           --ink-2: #b6b0a6;
-          --ink-3: #868076;
+          --ink-3: #a39d94;
           --line: #353330;
           --pill: #363431;
           --pill-line: #8a857d;
@@ -58,7 +58,8 @@
       }
 
       * { box-sizing: border-box; }
-      html { -webkit-text-size-adjust: 100%; }
+      html { -webkit-text-size-adjust: 100%; color-scheme: light dark; }
+      :focus-visible, .composer:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
       body {
         margin: 0; min-height: 100vh;
         background: var(--page); color: var(--ink);
@@ -86,7 +87,8 @@
       .rail {
         position: fixed; inset: 0 auto 0 0; width: var(--rail-w);
         display: flex; flex-direction: column; gap: 4px;
-        padding: 22px 16px 16px;
+        padding: max(22px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+        overflow-y: auto; overscroll-behavior: contain;
         background: var(--rail);
         z-index: 20;
         transition: transform 0.25s ease;
@@ -103,7 +105,7 @@
       }
       .nav a:hover { background: var(--hover); }
       .nav a.on { background: var(--pill); border-color: var(--pill-line); }
-      .nav small { display: block; color: var(--ink-3); font-size: 12px; font-weight: 400; line-height: 1.3; }
+      .nav small { display: block; color: var(--ink-2); font-size: 12px; font-weight: 400; line-height: 1.3; }
       .me { margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 12px 8px 4px; }
       .avatar {
         width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
@@ -125,7 +127,7 @@
         border: 0; border-radius: 50%; background: var(--card); box-shadow: var(--shadow-soft);
         cursor: pointer; color: var(--ink); text-decoration: none;
       }
-      .scrim { display: none; }
+      .scrim, .close-nav { display: none; }
 
       /* ——— 主区域 ——— */
       main { position: relative; margin-left: var(--rail-w); padding: 0 28px 80px; }
@@ -169,6 +171,13 @@
       .send:disabled { opacity: 0.22; cursor: default; }
       .send:not(:disabled):active { transform: scale(0.94); }
       .send .icon { stroke-width: 2.1; }
+      .mail-help { margin: 12px 0 0; text-align: center; font-size: 14px; color: var(--ink-2); }
+      .copy {
+        border: 1px solid var(--line); border-radius: 999px; background: var(--card);
+        color: var(--ink-2); cursor: pointer; font-size: 14px; padding: 9px 16px; min-height: 44px;
+      }
+      .copy:hover { background: var(--page); }
+      .mail-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
       .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 20px; }
       .chip {
@@ -196,7 +205,7 @@
       .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
       .tag { padding: 3px 12px; border-radius: 999px; background: var(--page); border: 1px solid var(--line); color: var(--ink-2); font-size: 13px; }
 
-      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 14px; }
       .tile {
         display: flex; flex-direction: column; border-radius: 26px; border: 1px solid var(--line);
         background: var(--card); overflow: hidden; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s;
@@ -253,13 +262,14 @@
 
       /* ——— 手机底部的浮动标签栏 ——— */
       .tabbar {
+        --tab-width: clamp(44px, calc(20vw - 10px), 58px);
         display: none; position: fixed; z-index: 12; left: 50%; transform: translateX(-50%);
         bottom: max(14px, env(safe-area-inset-bottom));
         gap: 4px; padding: 6px; border-radius: 999px; background: var(--card); box-shadow: var(--shadow);
       }
       .tabbar a {
         position: relative; z-index: 1;
-        width: 58px; height: 46px; display: grid; place-items: center; border-radius: 999px;
+        width: var(--tab-width); height: 46px; display: grid; place-items: center; border-radius: 999px;
         text-decoration: none; -webkit-tap-highlight-color: transparent;
       }
       .tabbar .duo { width: 24px; height: 24px; transition: transform 0.3s ease; }
@@ -267,30 +277,49 @@
       @keyframes pop { 0% { transform: scale(0.82); } 100% { transform: scale(1); } }
       /* 选中的那块是单独一层，切换时滑到新位置 */
       .tab-ind {
-        position: absolute; z-index: 0; top: 6px; left: 0; width: 58px; height: 46px; border-radius: 999px;
+        position: absolute; z-index: 0; top: 6px; left: 0; width: var(--tab-width); height: 46px; border-radius: 999px;
         background: var(--pill); border: 1px solid var(--pill-line); box-sizing: border-box;
+        transform: translateX(calc(6px + var(--tab-index, 0) * (var(--tab-width) + 4px)));
         transition: transform 0.42s cubic-bezier(0.3, 1.25, 0.4, 1);
       }
       .tab-ind.instant { transition: none; }
 
       /* ——— 手机 ——— */
       @media (max-width: 860px) {
-        .rail { transform: translateX(-100%); }
+        .rail { transform: translateX(-100%); max-width: 90vw; }
+        .close-nav { display: grid; position: absolute; right: 16px; width: 44px; height: 44px; }
+        body.open { overflow: hidden; }
         body.open .rail { transform: none; box-shadow: 0 0 40px rgba(0, 0, 0, 0.18); }
         body.open .scrim { display: block; position: fixed; inset: 0; z-index: 15; background: rgba(0, 0, 0, 0.25); }
         .topbar { display: flex; }
         .tabbar { display: flex; }
-        main { margin-left: 0; padding: 0 16px 120px; }
-        .hero { min-height: calc(100svh - 150px); padding-top: 0; }
+        html { scroll-padding: 72px 0 96px; }
+        main { margin-left: 0; padding: 0 16px calc(90px + env(safe-area-inset-bottom)); }
+        footer { margin-top: 20px; }
+        .hero { min-height: calc(100svh - 200px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); padding-top: 0; }
         .yubai { grid-template-columns: 1fr; }
         .stand { max-width: 190px; }
         .card { padding: 18px; }
       }
+      @media (max-width: 359px) {
+        .head { flex-wrap: wrap; gap: 8px; }
+        .head .note { flex-basis: 100%; }
+        .composer { padding-left: 16px; gap: 6px; }
+      }
       @media (prefers-reduced-motion: reduce) {
+        .hint { display: none; }
         * { transition: none !important; scroll-behavior: auto !important; animation: none !important; }
         .rv { opacity: 1; }
       }
     </style>
+    <noscript>
+      <style>
+        .rail, .topbar, .tabbar, .chips, .hint, .back, .composer, .copy { display: none; }
+        main { margin: 0 auto; }
+        .view { display: block; }
+        .hero, .page { min-height: 0; }
+      </style>
+    </noscript>
   </head>
   <body>
     <!-- 图标都是这里自己画的：线条图标 + 粉色填充的双色小图标 -->
@@ -309,7 +338,10 @@
     </svg>
 
     <aside class="rail" id="rail" aria-label="导航">
-      <a class="brand" href="#"><span class="disc"><img src="/img/fish-12.png" alt="" /></span><b>白鱼</b></a>
+      <button class="round close-nav" type="button" aria-label="关闭导航">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+      <a class="brand" href="#"><span class="disc"><img loading="lazy" decoding="async" src="/img/fish-12.png" alt="" /></span><b>白鱼</b></a>
       <nav class="nav">
         <a class="on" href="#"><svg class="duo"><use href="#d-home" /></svg><span>首页<small>yujielin.uk</small></span></a>
         <a href="#about"><svg class="duo"><use href="#d-user" /></svg>关于我</a>
@@ -340,7 +372,7 @@
           <div class="koi">
             <picture>
               <source srcset="/img/hero-fish.webp" type="image/webp" />
-              <img src="/img/hero-fish.png" alt="一条白身子、酒红色长鳍的小鱼" width="1100" height="534" />
+              <img fetchpriority="high" src="/img/hero-fish.png" alt="一条白身子、酒红色长鳍的小鱼" width="1100" height="534" />
             </picture>
           </div>
           <span class="badge"><i></i>新主页慢慢搭建中</span>
@@ -349,13 +381,18 @@
           <form class="composer" id="note">
             <div class="grow">
               <label for="msg" class="sr">留言</label>
-              <textarea id="msg" rows="1" placeholder="想对白鱼说点什么？"></textarea>
-              <span class="to"><svg class="icon"><use href="#i-mail" /></svg>会寄到 email@yujielin.uk</span>
+              <textarea id="msg" rows="1" aria-describedby="mail-hint" placeholder="想对白鱼说点什么？"></textarea>
+              <span class="to" id="mail-hint"><svg class="icon"><use href="#i-mail" /></svg>在邮件应用中确认发送</span>
             </div>
-            <button class="send" type="submit" aria-label="发送" disabled>
+            <button class="send" type="submit" aria-label="在邮件应用中打开草稿" title="在邮件应用中打开草稿" disabled>
               <svg class="icon"><use href="#i-up" /></svg>
             </button>
           </form>
+          <div class="mail-help" id="mail-help" hidden>
+            <p role="status">请在邮件应用中确认发送。<br />如果没有打开，可以复制留言，寄到 <span>email@yujielin.uk</span></p>
+            <button class="copy" type="button" id="copy-msg">复制留言</button>
+            <button class="copy" type="button" data-copy-email>复制邮箱</button>
+          </div>
 
           <div class="chips">
             <a class="chip" href="#about"><svg class="duo"><use href="#d-user" /></svg>关于我</a>
@@ -369,7 +406,7 @@
         </div>
 
         <section class="view page" data-view="about" data-title="关于我">
-          <div class="head"><a class="round back" href="#" aria-label="回首页"><svg class="icon"><use href="#i-back" /></svg></a><span class="disc"><img src="/img/fish-00.png" alt="" /></span><h2>关于我</h2><span class="note">草稿，之后再改</span></div>
+          <div class="head"><a class="round back" href="#" aria-label="回首页"><svg class="icon"><use href="#i-back" /></svg></a><span class="disc"><img loading="lazy" decoding="async" src="/img/fish-00.png" alt="" /></span><h2>关于我</h2><span class="note">草稿，之后再改</span></div>
           <div class="card about">
             <p class="bubble">我是白鱼。</p>
             <p class="bubble me2">喜欢计算机和数学，也喜欢二次元，喜欢把生活记下来。</p>
@@ -378,10 +415,10 @@
         </section>
 
         <section class="view page" data-view="now" data-title="最近在做">
-          <div class="head"><a class="round back" href="#" aria-label="回首页"><svg class="icon"><use href="#i-back" /></svg></a><span class="disc"><img src="/img/fish-11.png" alt="" /></span><h2>最近在做</h2><span class="note">会慢慢多起来</span></div>
+          <div class="head"><a class="round back" href="#" aria-label="回首页"><svg class="icon"><use href="#i-back" /></svg></a><span class="disc"><img loading="lazy" decoding="async" src="/img/fish-11.png" alt="" /></span><h2>最近在做</h2><span class="note">会慢慢多起来</span></div>
           <div class="grid">
             <a class="tile" href="#">
-              <div class="thumb"><div class="paper"><img src="/img/fish-22.png" alt="" /></div></div>
+              <div class="thumb"><div class="paper"><img loading="lazy" decoding="async" src="/img/fish-22.png" alt="" /></div></div>
               <div class="body"><b>这个网站</b><p>从头重新做一版主页，就是你正在看的这页。</p><div class="meta">2026 年 12 月</div></div>
             </a>
             <div class="empty">
@@ -393,9 +430,9 @@
         </section>
 
         <section class="view page" data-view="yubai" data-title="余白">
-          <div class="head"><a class="round back" href="#" aria-label="回首页"><svg class="icon"><use href="#i-back" /></svg></a><span class="disc"><img src="/img/fish-12.png" alt="" /></span><h2>余白</h2><span class="note">原创角色</span></div>
+          <div class="head"><a class="round back" href="#" aria-label="回首页"><svg class="icon"><use href="#i-back" /></svg></a><span class="disc"><img loading="lazy" decoding="async" src="/img/fish-12.png" alt="" /></span><h2>余白</h2><span class="note">原创角色</span></div>
           <div class="card yubai">
-            <div class="stand"><div><img src="/img/fish-01.png" alt="" />立绘准备中</div></div>
+            <div class="stand"><div><img loading="lazy" decoding="async" src="/img/fish-01.png" alt="" />立绘准备中</div></div>
             <div>
               <h3>余白</h3>
               <p>我设计的原创角色。等画好了，就放在这里。</p>
@@ -404,13 +441,17 @@
         </section>
 
         <section class="view page" data-view="letter" data-title="写信">
-          <div class="head"><a class="round back" href="#" aria-label="回首页"><svg class="icon"><use href="#i-back" /></svg></a><span class="disc"><img src="/img/fish-22.png" alt="" /></span><h2>写信</h2></div>
+          <div class="head"><a class="round back" href="#" aria-label="回首页"><svg class="icon"><use href="#i-back" /></svg></a><span class="disc"><img loading="lazy" decoding="async" src="/img/fish-22.png" alt="" /></span><h2>写信</h2></div>
           <div class="card letter">
             <p>有话想说，可以给我发邮件。</p>
-            <a class="btn" href="mailto:email@yujielin.uk"><svg class="icon"><use href="#i-mail" /></svg>email@yujielin.uk</a>
+            <div class="mail-actions">
+              <a class="btn" id="mail-link" href="mailto:email@yujielin.uk"><svg class="icon"><use href="#i-mail" /></svg>email@yujielin.uk</a>
+              <button class="copy" type="button" data-copy-email>复制邮箱</button>
+            </div>
           </div>
         </section>
 
+        <div class="sr" id="copy-status" role="status"></div>
         <footer>© <span id="year">2026</span> 白鱼 · yujielin.uk</footer>
       </div>
     </main>
@@ -439,34 +480,101 @@
         var form = document.getElementById('note')
         var box = document.getElementById('msg')
         var btn = form.querySelector('.send')
+        var help = document.getElementById('mail-help')
+        var mail = document.getElementById('mail-link')
+        var address = 'email@yujielin.uk'
+        var status = document.getElementById('copy-status')
+        function copyButton(button, getText, fallback) {
+          var label = button.textContent
+          var timer
+          button.addEventListener('click', async function () {
+            clearTimeout(timer)
+            try {
+              await navigator.clipboard.writeText(getText())
+              button.textContent = '已复制'
+            } catch {
+              fallback()
+              button.textContent = '请手动复制'
+            }
+            status.textContent = button.textContent
+            timer = setTimeout(function () {
+              button.textContent = label
+              status.textContent = ''
+            }, 2400)
+          })
+        }
+        document.querySelectorAll('[data-copy-email]').forEach(function (button) {
+          copyButton(button, function () { return address }, function () {
+            var range = document.createRange()
+            range.selectNodeContents(help.contains(button) ? help.querySelector('span') : mail)
+            var selection = window.getSelection()
+            selection.removeAllRanges()
+            selection.addRange(range)
+          })
+        })
+        copyButton(document.getElementById('copy-msg'), function () { return box.value }, function () {
+          box.focus()
+          box.select()
+        })
         function grow() {
           box.style.height = 'auto'
           box.style.height = Math.min(box.scrollHeight, 220) + 'px'
           btn.disabled = !box.value.trim()
         }
-        box.addEventListener('input', grow)
+        box.addEventListener('input', function () {
+          help.hidden = true
+          grow()
+        })
+        window.addEventListener('pageshow', grow)
+        if (window.ResizeObserver) {
+          var lastWidth
+          new ResizeObserver(function (entries) {
+            var width = entries[0].contentRect.width
+            if (width && width !== lastWidth) grow()
+            lastWidth = width
+          }).observe(box)
+        }
         box.addEventListener('keydown', function (e) {
-          if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) form.requestSubmit()
+          if (!e.isComposing && e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
+            e.preventDefault()
+            form.requestSubmit()
+          }
         })
         form.addEventListener('submit', function (e) {
           e.preventDefault()
           var text = box.value.trim()
           if (!text) return
-          location.href = 'mailto:email@yujielin.uk?subject=' + encodeURIComponent('来自 yujielin.uk 的留言') + '&body=' + encodeURIComponent(text)
+          help.hidden = false
+          location.href = 'mailto:' + address + '?subject=' + encodeURIComponent('来自 yujielin.uk 的留言') + '&body=' + encodeURIComponent(text)
         })
       })()
 
       // 手机上的侧栏开关
       ;(function () {
         var btn = document.getElementById('menu')
+        var rail = document.getElementById('rail')
+        var close = rail.querySelector('.close-nav')
+        var mobile = window.matchMedia('(max-width: 860px)')
+        var behind = document.querySelectorAll('.topbar, main, .tabbar')
         function set(open) {
+          var wasOpen = document.body.classList.contains('open')
           document.body.classList.toggle('open', open)
           btn.setAttribute('aria-expanded', String(open))
+          rail.inert = mobile.matches && !open
+          behind.forEach(function (el) { el.inert = open })
+          if (open) close.focus()
+          else if (wasOpen && mobile.matches) btn.focus({ preventScroll: true })
         }
-        btn.addEventListener('click', function () { set(!document.body.classList.contains('open')) })
-        document.getElementById('scrim').addEventListener('click', function () { set(false) })
-        document.querySelectorAll('.rail a').forEach(function (a) { a.addEventListener('click', function () { set(false) }) })
-        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false) })
+        function dismiss() { set(false) }
+        btn.addEventListener('click', function () { set(true) })
+        close.addEventListener('click', dismiss)
+        document.getElementById('scrim').addEventListener('click', dismiss)
+        rail.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', dismiss) })
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') dismiss() })
+        window.addEventListener('hashchange', dismiss)
+        if (mobile.addEventListener) mobile.addEventListener('change', dismiss)
+        else mobile.addListener(dismiss)
+        dismiss()
       })()
 
       // 一页一页切换：网址后面的 #about 这种决定显示哪一页，浏览器的返回键也能用
@@ -490,34 +598,26 @@
           links.forEach(function (a) {
             var target = a.getAttribute('href').replace('#', '') || 'home'
             a.classList.toggle('on', target === name)
+            if (target === name) a.setAttribute('aria-current', 'page')
+            else a.removeAttribute('aria-current')
           })
           // 底栏选中块滑到当前那一格
           var ind = document.querySelector('.tab-ind')
           var act = document.querySelector('.tabbar a.on')
           if (ind && act) {
-            ind.style.transform = 'translateX(' + act.offsetLeft + 'px)'
+            // 记录序号，具体像素由 CSS 根据当前屏宽计算，桌面隐藏底栏时也能定位。
+            ind.style.setProperty('--tab-index', Array.from(document.querySelectorAll('.tabbar a')).indexOf(act))
             if (ind.classList.contains('instant')) requestAnimationFrame(function () { requestAnimationFrame(function () { ind.classList.remove('instant') }) })
           }
           var cur = document.querySelector('.view.on')
           var t = cur && cur.dataset.title
+          document.getElementById('ptitle').textContent = name === 'home' ? '白鱼' : t
           document.title = name === 'home' ? '白鱼' : t + ' · 白鱼'
           window.scrollTo(0, 0)
         }
         window.addEventListener('hashchange', show)
         show()
       })()
-
-      // 旧版主页装过离线缓存（Service Worker），这里把它清掉，老访客也能看到新页面
-      if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.getRegistrations().then(function (regs) {
-          regs.forEach(function (r) { r.unregister() })
-        })
-      }
-      if (window.caches) {
-        caches.keys().then(function (keys) {
-          keys.forEach(function (k) { caches.delete(k) })
-        })
-      }
     </script>
   </body>
 </html>

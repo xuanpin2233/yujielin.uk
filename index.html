@@ -3,14 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>白鱼</title>
-    <meta name="description" content="白鱼的个人主页" />
+    <title>◌</title>
+
     <meta name="theme-color" content="#f8f7f5" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#1c1b19" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <style>
-      /* ——— 配色：浅灰米白底 + 白卡片 + 粉色点缀 + 酒红色的鱼 ——— */
+
       :root {
         --page: #f8f7f5;
         --rail: #ebe9e5;
@@ -22,16 +22,17 @@
         --pill: #dfddd8;
         --pill-line: #8e8a84;
         --hover: rgba(31, 30, 28, 0.05);
-        --duo: #f3c2d1;        /* 小图标里填的粉 */
-        --duo-ink: #3a2a2e;    /* 小图标的描边 */
-        --bubble: #f4c5d4;     /* 像聊天气泡的粉 */
+        --duo: #f3c2d1;        
+        --duo-ink: #3a2a2e;    
+        --bubble: #f4c5d4;     
         --accent: #b03a52;
         --fish: #9e2a3c;
-        --disc: #ffffff;       /* 装鱼的小圆片 */
+        --disc: #ffffff;       
         --shadow: 0 1px 2px rgba(31, 30, 28, 0.05), 0 6px 22px rgba(31, 30, 28, 0.07);
         --shadow-soft: 0 1px 2px rgba(31, 30, 28, 0.04), 0 3px 12px rgba(31, 30, 28, 0.05);
         --sans: system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
           'Noto Sans SC', sans-serif;
+        --serif: 'Songti SC', 'Noto Serif CJK SC', 'Noto Serif SC', SimSun, ui-serif, serif;
         --rail-w: 272px;
       }
       @media (prefers-color-scheme: dark) {
@@ -71,19 +72,22 @@
       #pond { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 30; pointer-events: none; }
       button, textarea { font: inherit; color: inherit; }
       .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+      .skip-link {
+        position: fixed; z-index: 40; top: max(10px, env(safe-area-inset-top)); left: 12px;
+        padding: 10px 16px; border-radius: 12px; background: var(--card);
+        transform: translateY(calc(-100% - 16px - env(safe-area-inset-top)));
+      }
+      .skip-link:focus { transform: none; }
 
-      /* 线条图标（按钮里用） */
       .icon { width: 20px; height: 20px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.7;
         stroke-linecap: round; stroke-linejoin: round; }
-      /* 双色小图标：粉色填充 + 深色描边 */
+
       .duo { width: 24px; height: 24px; flex: none; stroke: var(--duo-ink); stroke-width: 1.5;
         stroke-linecap: round; stroke-linejoin: round; fill: none; }
 
-      /* 装小鱼的圆片 */
       .disc { display: grid; place-items: center; border-radius: 50%; background: var(--disc); box-shadow: var(--shadow-soft); flex: none; }
       .disc img { width: 84%; height: 84%; object-fit: contain; }
 
-      /* ——— 左侧栏 ——— */
       .rail {
         position: fixed; inset: 0 auto 0 0; width: var(--rail-w);
         display: flex; flex-direction: column; gap: 4px;
@@ -114,14 +118,13 @@
       .me small { display: block; color: var(--ink-3); font-size: 12px; line-height: 1.3; }
       .me span { font-size: 14px; line-height: 1.3; font-weight: 500; }
 
-      /* ——— 手机顶栏：几颗浮着的圆按钮 ——— */
       .topbar {
         display: none; position: sticky; top: 0; z-index: 10;
-        align-items: center; justify-content: space-between;
+        grid-template-columns: 46px minmax(0, 1fr) 46px; align-items: center;
         padding: 12px 14px; padding-top: max(12px, env(safe-area-inset-top));
         background: linear-gradient(var(--page) 70%, transparent);
       }
-      .topbar b { font-weight: 600; font-size: 18px; }
+      .topbar b { text-align: center; font-weight: 600; font-size: 18px; }
       .round {
         width: 46px; height: 46px; display: grid; place-items: center;
         border: 0; border-radius: 50%; background: var(--card); box-shadow: var(--shadow-soft);
@@ -129,10 +132,9 @@
       }
       .scrim, .close-nav { display: none; }
 
-      /* ——— 主区域 ——— */
       main { position: relative; margin-left: var(--rail-w); padding: 0 28px 80px; }
       .wrap { max-width: 720px; margin: 0 auto; }
-      .hero { min-height: 82vh; display: flex; flex-direction: column; justify-content: center; padding: 36px 0 20px; }
+      .hero { min-height: min(71vh, 600px); display: flex; flex-direction: column; justify-content: center; padding: 32px 0 22px; }
       .koi { align-self: center; width: min(440px, 86%); margin: 0 0 6px; }
       .koi img { width: 100%; height: auto; animation: drift 7s ease-in-out infinite; transform-origin: 40% 50%; }
       @keyframes drift {
@@ -146,8 +148,9 @@
       }
       .badge i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
       .greet {
-        margin: 0 0 24px; text-align: center;
-        font-weight: 600; font-size: clamp(26px, 5vw, 36px); line-height: 1.25; letter-spacing: 0.01em;
+        margin: 0 0 22px; text-align: center; text-wrap: balance;
+        font-family: var(--serif); font-weight: 600; font-size: clamp(26px, 4.8vw, 42px);
+        line-height: 1.25; letter-spacing: 0.025em;
       }
 
       .composer {
@@ -179,18 +182,30 @@
       .copy:hover { background: var(--page); }
       .mail-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-      .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 20px; }
-      .chip {
-        display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px 8px 12px;
-        border-radius: 999px; background: var(--card); box-shadow: var(--shadow-soft);
-        color: var(--ink); font-size: 14.5px; font-weight: 500; text-decoration: none;
-        transition: transform 0.15s;
+      .home-index { margin: 14px 0 0; }
+      .home-index h2 { margin: 0 0 12px; color: var(--ink-2); font-size: 13.5px; font-weight: 600; letter-spacing: .10em; }
+      .home-index-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 16px; }
+      .home-lead, .home-side a {
+        display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+        column-gap: 12px; text-decoration: none; color: var(--ink);
       }
-      .chip:hover { transform: translateY(-1px); }
-      .chip .duo { width: 20px; height: 20px; }
-      .hint { margin: 22px 0 0; text-align: center; color: var(--ink-3); font-size: 12.5px; }
+      .home-lead {
+        min-height: 112px; padding: 14px 18px; border: 1px solid var(--line);
+        border-radius: 20px; background: var(--card);
+      }
+      .home-lead strong { display: block; font-family: var(--serif); font-size: 21px; font-weight: 600; }
+      .home-index small { display: block; color: var(--ink-2); font-size: 13px; line-height: 1.5; }
+      .home-side { border-block: 1px solid var(--line); }
+      .home-side a { min-height: 55px; padding: 8px 4px; }
+      .home-side a + a { border-top: 1px solid var(--line); }
+      .home-side strong { font-size: 15px; font-weight: 600; }
+      .home-arrow { color: var(--accent); font-size: 18px; line-height: 1; }
+      @media (hover: hover) {
+        .home-lead:hover { border-color: var(--accent); }
+        .home-side a:hover strong { color: var(--accent); }
+      }
+      .hint { margin: 20px 0 0; text-align: center; color: var(--ink-3); font-size: 12.5px; }
 
-      /* ——— 下方内容 ——— */
       section { scroll-margin-top: 72px; }
       .head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
       .head .disc { width: 36px; height: 36px; }
@@ -229,7 +244,6 @@
       .empty b { color: var(--ink); font-weight: 600; font-size: 15.5px; }
       .empty .duo { width: 40px; height: 40px; margin-bottom: 6px; }
 
-      /* 余白的位置：以后放立绘 */
       .yubai { display: grid; grid-template-columns: 190px 1fr; gap: 22px; align-items: center; }
       .stand {
         aspect-ratio: 3 / 4; border-radius: 20px; border: 1.5px dashed var(--pill);
@@ -250,8 +264,6 @@
 
       footer { margin-top: 56px; text-align: center; color: var(--ink-3); font-size: 12.5px; }
 
-
-      /* ——— 一页一页切换：点按钮只显示那一页，里面的东西依次浮上来 ——— */
       .view { display: none; }
       .view.on { display: block; }
       .page { padding-top: 40px; min-height: 64vh; }
@@ -260,7 +272,6 @@
       .view.on .rv { animation: rise 0.62s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 70ms); }
       @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 
-      /* ——— 手机底部的浮动标签栏 ——— */
       .tabbar {
         --tab-width: clamp(44px, calc(20vw - 10px), 58px);
         display: none; position: fixed; z-index: 12; left: 50%; transform: translateX(-50%);
@@ -275,7 +286,7 @@
       .tabbar .duo { width: 24px; height: 24px; transition: transform 0.3s ease; }
       .tabbar a.on .duo { animation: pop 0.42s cubic-bezier(0.3, 1.6, 0.5, 1); }
       @keyframes pop { 0% { transform: scale(0.82); } 100% { transform: scale(1); } }
-      /* 选中的那块是单独一层，切换时滑到新位置 */
+
       .tab-ind {
         position: absolute; z-index: 0; top: 6px; left: 0; width: var(--tab-width); height: 46px; border-radius: 999px;
         background: var(--pill); border: 1px solid var(--pill-line); box-sizing: border-box;
@@ -284,19 +295,22 @@
       }
       .tab-ind.instant { transition: none; }
 
-      /* ——— 手机 ——— */
       @media (max-width: 860px) {
         .rail { transform: translateX(-100%); max-width: 90vw; }
         .close-nav { display: grid; position: absolute; right: 16px; width: 44px; height: 44px; }
         body.open { overflow: hidden; }
         body.open .rail { transform: none; box-shadow: 0 0 40px rgba(0, 0, 0, 0.18); }
         body.open .scrim { display: block; position: fixed; inset: 0; z-index: 15; background: rgba(0, 0, 0, 0.25); }
-        .topbar { display: flex; }
+        .topbar { display: grid; }
         .tabbar { display: flex; }
         html { scroll-padding: 72px 0 96px; }
         main { margin-left: 0; padding: 0 16px calc(90px + env(safe-area-inset-bottom)); }
         footer { margin-top: 20px; }
-        .hero { min-height: calc(100svh - 200px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); padding-top: 0; }
+        .hero { min-height: 0; padding: clamp(24px, 6svh, 58px) 0 16px; }
+        .koi { width: min(360px, 88%); }
+        .home-index-grid { grid-template-columns: 1fr; gap: 12px; }
+        .home-lead { min-height: 74px; }
+        .hint { display: none; }
         .yubai { grid-template-columns: 1fr; }
         .stand { max-width: 190px; }
         .card { padding: 18px; }
@@ -311,10 +325,25 @@
         * { transition: none !important; scroll-behavior: auto !important; animation: none !important; }
         .rv { opacity: 1; }
       }
+
+      :root { --screen: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgNSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIj48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjIyIi8+PHJlY3QgeD0iMSIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC41NiIvPjxyZWN0IHg9IjIiIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNDQiLz48cmVjdCB4PSIzIiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjYwIi8+PHJlY3QgeD0iNCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC40OCIvPjxyZWN0IHg9IjUiIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMTQiLz48cmVjdCB4PSI2IiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjQ2Ii8+PHJlY3QgeD0iNyIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC41MyIvPjxyZWN0IHg9IjgiIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNTgiLz48cmVjdCB4PSI5IiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjMzIi8+PHJlY3QgeD0iMTAiIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNDIiLz48cmVjdCB4PSIxMSIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4zMSIvPjxyZWN0IHg9IjEyIiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjI1Ii8+PHJlY3QgeD0iMTMiIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNTYiLz48cmVjdCB4PSIxNCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC41MyIvPjxyZWN0IHg9IjE1IiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjIwIi8+PHJlY3QgeD0iMTYiIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNDQiLz48cmVjdCB4PSIxNyIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4yMiIvPjxyZWN0IHg9IjE4IiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjI2Ii8+PHJlY3QgeD0iMTkiIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNDUiLz48cmVjdCB4PSIyMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC42MiIvPjxyZWN0IHg9IjIxIiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjQzIi8+PHJlY3QgeD0iMjIiIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMjMiLz48cmVjdCB4PSIyMyIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4yNSIvPjxyZWN0IHg9IjI0IiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjUzIi8+PHJlY3QgeD0iMjUiIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNjEiLz48cmVjdCB4PSIyNiIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC41MCIvPjxyZWN0IHg9IjI3IiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjIwIi8+PHJlY3QgeD0iMjgiIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNjEiLz48cmVjdCB4PSIyOSIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4yOCIvPjxyZWN0IHg9IjMwIiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjIyIi8+PHJlY3QgeD0iMzEiIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMjMiLz48cmVjdCB4PSIzMiIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4yMiIvPjxyZWN0IHg9IjMzIiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjQ4Ii8+PHJlY3QgeD0iMzQiIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMjUiLz48cmVjdCB4PSIzNSIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4zNCIvPjxyZWN0IHg9IjM2IiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjIzIi8+PHJlY3QgeD0iMzciIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNDIiLz48cmVjdCB4PSIzOCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4zOCIvPjxyZWN0IHg9IjM5IiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjE5Ii8+PHJlY3QgeD0iNDAiIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMTgiLz48cmVjdCB4PSI0MSIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4zNyIvPjxyZWN0IHg9IjQyIiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjYyIi8+PHJlY3QgeD0iNDMiIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMjMiLz48cmVjdCB4PSI0NCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC41MSIvPjxyZWN0IHg9IjQ1IiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjYyIi8+PHJlY3QgeD0iNDYiIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNTkiLz48cmVjdCB4PSI0NyIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4zNiIvPjxyZWN0IHg9IjQ4IiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjMzIi8+PHJlY3QgeD0iNDkiIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNTAiLz48cmVjdCB4PSI1MCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC40MCIvPjxyZWN0IHg9IjUxIiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjYwIi8+PHJlY3QgeD0iNTIiIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNDkiLz48cmVjdCB4PSI1MyIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4zNSIvPjxyZWN0IHg9IjU0IiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjU2Ii8+PHJlY3QgeD0iNTUiIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMzUiLz48cmVjdCB4PSI1NiIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC41MCIvPjxyZWN0IHg9IjU3IiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjIyIi8+PHJlY3QgeD0iNTgiIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMjciLz48cmVjdCB4PSI1OSIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4zOCIvPjxyZWN0IHg9IjYwIiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjM2Ii8+PHJlY3QgeD0iNjEiIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNDkiLz48cmVjdCB4PSI2MiIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC40NCIvPjxyZWN0IHg9IjYzIiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjMwIi8+PHJlY3QgeD0iNjQiIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNDQiLz48cmVjdCB4PSI2NSIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4zNyIvPjxyZWN0IHg9IjY2IiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjMzIi8+PHJlY3QgeD0iNjciIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMzMiLz48cmVjdCB4PSI2OCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4yNiIvPjxyZWN0IHg9IjY5IiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjI2Ii8+PHJlY3QgeD0iNzAiIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNTUiLz48cmVjdCB4PSI3MSIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4zMSIvPjxyZWN0IHg9IjcyIiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjYxIi8+PHJlY3QgeD0iNzMiIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNDgiLz48cmVjdCB4PSI3NCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC42MSIvPjxyZWN0IHg9Ijc1IiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjI4Ii8+PHJlY3QgeD0iNzYiIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMjYiLz48cmVjdCB4PSI3NyIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4xNyIvPjxyZWN0IHg9Ijc4IiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjM1Ii8+PHJlY3QgeD0iNzkiIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNjIiLz48cmVjdCB4PSI4MCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4yOCIvPjxyZWN0IHg9IjgxIiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjM4Ii8+PHJlY3QgeD0iODIiIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMjEiLz48cmVjdCB4PSI4MyIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4xMiIvPjxyZWN0IHg9Ijg0IiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjQyIi8+PHJlY3QgeD0iODUiIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNDUiLz48cmVjdCB4PSI4NiIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC40MSIvPjxyZWN0IHg9Ijg3IiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjU5Ii8+PHJlY3QgeD0iODgiIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNTciLz48cmVjdCB4PSI4OSIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4zOCIvPjxyZWN0IHg9IjkwIiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjQ0Ii8+PHJlY3QgeD0iOTEiIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMzAiLz48cmVjdCB4PSI5MiIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4yNCIvPjxyZWN0IHg9IjkzIiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjUyIi8+PHJlY3QgeD0iOTQiIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMjUiLz48cmVjdCB4PSI5NSIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4xMSIvPjxyZWN0IHg9Ijk2IiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjQ5Ii8+PHJlY3QgeD0iOTciIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMjMiLz48cmVjdCB4PSI5OCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC40NiIvPjxyZWN0IHg9Ijk5IiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjI3Ii8+PHJlY3QgeD0iMCIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC41MCIvPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMjUiLz48cmVjdCB4PSIyIiB5PSIxIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjQ3Ii8+PHJlY3QgeD0iMyIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC40NCIvPjxyZWN0IHg9IjQiIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNDAiLz48cmVjdCB4PSI1IiB5PSIxIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjIwIi8+PHJlY3QgeD0iNiIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC41OSIvPjxyZWN0IHg9IjciIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNjYiLz48cmVjdCB4PSI4IiB5PSIxIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjM2Ii8+PHJlY3QgeD0iOSIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4yNyIvPjxyZWN0IHg9IjEwIiB5PSIxIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjQwIi8+PHJlY3QgeD0iMTEiIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNDIiLz48cmVjdCB4PSIxMiIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC40MSIvPjxyZWN0IHg9IjEzIiB5PSIxIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjYzIi8+PHJlY3QgeD0iMTQiIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMjgiLz48cmVjdCB4PSIxNSIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC42NyIvPjxyZWN0IHg9IjE2IiB5PSIxIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjMzIi8+PHJlY3QgeD0iMTciIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMjQiLz48cmVjdCB4PSIxOCIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC42OSIvPjxyZWN0IHg9IjE5IiB5PSIxIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjUzIi8+PHJlY3QgeD0iMjAiIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNjMiLz48cmVjdCB4PSIyMSIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC40MSIvPjxyZWN0IHg9IjIyIiB5PSIxIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjY1Ii8+PHJlY3QgeD0iMjMiIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMjciLz48cmVjdCB4PSIyNCIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC41MyIvPjxyZWN0IHg9IjI1IiB5PSIxIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjUxIi8+PHJlY3QgeD0iMjYiIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuODAiLz48cmVjdCB4PSIyNyIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC43MCIvPjxyZWN0IHg9IjI4IiB5PSIxIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjU3Ii8+PHJlY3QgeD0iMjkiIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNDgiLz48cmVjdCB4PSIzMCIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC42MSIvPjxyZWN0IHg9IjMxIiB5PSIxIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjY4Ii8+PHJlY3QgeD0iMzIiIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNTYiLz48cmVjdCB4PSIzMyIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC41OSIvPjxyZWN0IHg9IjM0IiB5PSIxIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjM3Ii8+PHJlY3QgeD0iMzUiIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNTEiLz48cmVjdCB4PSIzNiIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC42MyIvPjxyZWN0IHg9IjM3IiB5PSIxIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjc0Ii8+PHJlY3QgeD0iMzgiIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNjEiLz48cmVjdCB4PSIzOSIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4yNiIvPjxyZWN0IHg9IjQwIiB5PSIxIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjMxIi8+PHJlY3QgeD0iNDEiIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNDkiLz48cmVjdCB4PSI0MiIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC42NyIvPjxyZWN0IHg9IjQzIiB5PSIxIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjc5Ii8+PHJlY3QgeD0iNDQiIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNzkiLz48cmVjdCB4PSI0NSIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4zOCIvPjxyZWN0IHg9IjQ2IiB5PSIxIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjg0Ii8+PHJlY3QgeD0iNDciIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMzkiLz48cmVjdCB4PSI0OCIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC42OSIvPjxyZWN0IHg9IjQ5IiB5PSIxIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjU2Ii8+PHJlY3QgeD0iNTAiIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNDAiLz48cmVjdCB4PSI1MSIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC41NCIvPjxyZWN0IHg9IjUyIiB5PSIxIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjUyIi8+PHJlY3QgeD0iNTMiIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMjciLz48cmVjdCB4PSI1NCIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC40NSIvPjxyZWN0IHg9IjU1IiB5PSIxIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjUxIi8+PHJlY3QgeD0iNTYiIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNDAiLz48cmVjdCB4PSI1NyIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4zMyIvPjxyZWN0IHg9IjU4IiB5PSIxIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjczIi8+PHJlY3QgeD0iNTkiIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMjkiLz48cmVjdCB4PSI2MCIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC40NiIvPjxyZWN0IHg9IjYxIiB5PSIxIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjcyIi8+PHJlY3QgeD0iNjIiIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNjciLz48cmVjdCB4PSI2MyIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC41MSIvPjxyZWN0IHg9IjY0IiB5PSIxIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjQzIi8+PHJlY3QgeD0iNjUiIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNDYiLz48cmVjdCB4PSI2NiIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4zOCIvPjxyZWN0IHg9IjY3IiB5PSIxIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjUyIi8+PHJlY3QgeD0iNjgiIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNDciLz48cmVjdCB4PSI2OSIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC44NSIvPjxyZWN0IHg9IjcwIiB5PSIxIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjM5Ii8+PHJlY3QgeD0iNzEiIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMzgiLz48cmVjdCB4PSI3MiIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC41NiIvPjxyZWN0IHg9IjczIiB5PSIxIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjI3Ii8+PHJlY3QgeD0iNzQiIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMzUiLz48cmVjdCB4PSI3NSIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC43OCIvPjxyZWN0IHg9Ijc2IiB5PSIxIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjcyIi8+PHJlY3QgeD0iNzciIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMjMiLz48cmVjdCB4PSI3OCIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4zNSIvPjxyZWN0IHg9Ijc5IiB5PSIxIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjgxIi8+PHJlY3QgeD0iODAiIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNjAiLz48cmVjdCB4PSI4MSIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC42OCIvPjxyZWN0IHg9IjgyIiB5PSIxIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjc5Ii8+PHJlY3QgeD0iODMiIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMjUiLz48cmVjdCB4PSI4NCIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC41NCIvPjxyZWN0IHg9Ijg1IiB5PSIxIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjgwIi8+PHJlY3QgeD0iODYiIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMzUiLz48cmVjdCB4PSI4NyIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC40MCIvPjxyZWN0IHg9Ijg4IiB5PSIxIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjc4Ii8+PHJlY3QgeD0iODkiIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNDciLz48cmVjdCB4PSI5MCIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC41NSIvPjxyZWN0IHg9IjkxIiB5PSIxIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjMyIi8+PHJlY3QgeD0iOTIiIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNzUiLz48cmVjdCB4PSI5MyIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC40MyIvPjxyZWN0IHg9Ijk0IiB5PSIxIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjcwIi8+PHJlY3QgeD0iOTUiIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMjUiLz48cmVjdCB4PSI5NiIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4zMyIvPjxyZWN0IHg9Ijk3IiB5PSIxIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjY2Ii8+PHJlY3QgeD0iOTgiIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNDgiLz48cmVjdCB4PSI5OSIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC40NyIvPjxyZWN0IHg9IjAiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNTEiLz48cmVjdCB4PSIxIiB5PSIyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjUyIi8+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC41MyIvPjxyZWN0IHg9IjMiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNjQiLz48cmVjdCB4PSI0IiB5PSIyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjMwIi8+PHJlY3QgeD0iNSIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC40MSIvPjxyZWN0IHg9IjYiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNTQiLz48cmVjdCB4PSI3IiB5PSIyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjc0Ii8+PHJlY3QgeD0iOCIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC40MiIvPjxyZWN0IHg9IjkiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNjUiLz48cmVjdCB4PSIxMCIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4zNyIvPjxyZWN0IHg9IjExIiB5PSIyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjQyIi8+PHJlY3QgeD0iMTIiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNjYiLz48cmVjdCB4PSIxMyIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC41NyIvPjxyZWN0IHg9IjE0IiB5PSIyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjUzIi8+PHJlY3QgeD0iMTUiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuODIiLz48cmVjdCB4PSIxNiIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC40NiIvPjxyZWN0IHg9IjE3IiB5PSIyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjE4Ii8+PHJlY3QgeD0iMTgiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNDQiLz48cmVjdCB4PSIxOSIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4yNyIvPjxyZWN0IHg9IjIwIiB5PSIyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjc4Ii8+PHJlY3QgeD0iMjEiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNzUiLz48cmVjdCB4PSIyMiIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4zNSIvPjxyZWN0IHg9IjIzIiB5PSIyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjM5Ii8+PHJlY3QgeD0iMjQiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMzciLz48cmVjdCB4PSIyNSIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC43NiIvPjxyZWN0IHg9IjI2IiB5PSIyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjQ5Ii8+PHJlY3QgeD0iMjciIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMjgiLz48cmVjdCB4PSIyOCIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC42MyIvPjxyZWN0IHg9IjI5IiB5PSIyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjE4Ii8+PHJlY3QgeD0iMzAiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNzkiLz48cmVjdCB4PSIzMSIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC44MSIvPjxyZWN0IHg9IjMyIiB5PSIyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjYxIi8+PHJlY3QgeD0iMzMiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMzkiLz48cmVjdCB4PSIzNCIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC43MSIvPjxyZWN0IHg9IjM1IiB5PSIyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjE3Ii8+PHJlY3QgeD0iMzYiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMzEiLz48cmVjdCB4PSIzNyIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC40MyIvPjxyZWN0IHg9IjM4IiB5PSIyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjI4Ii8+PHJlY3QgeD0iMzkiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNzciLz48cmVjdCB4PSI0MCIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC42NSIvPjxyZWN0IHg9IjQxIiB5PSIyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjQ2Ii8+PHJlY3QgeD0iNDIiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNjQiLz48cmVjdCB4PSI0MyIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4zOCIvPjxyZWN0IHg9IjQ0IiB5PSIyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjQxIi8+PHJlY3QgeD0iNDUiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNjEiLz48cmVjdCB4PSI0NiIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC43MiIvPjxyZWN0IHg9IjQ3IiB5PSIyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjM5Ii8+PHJlY3QgeD0iNDgiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNDQiLz48cmVjdCB4PSI0OSIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC43MyIvPjxyZWN0IHg9IjUwIiB5PSIyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjQ5Ii8+PHJlY3QgeD0iNTEiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNjIiLz48cmVjdCB4PSI1MiIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC43NiIvPjxyZWN0IHg9IjUzIiB5PSIyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjQxIi8+PHJlY3QgeD0iNTQiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNTIiLz48cmVjdCB4PSI1NSIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC42MCIvPjxyZWN0IHg9IjU2IiB5PSIyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjM2Ii8+PHJlY3QgeD0iNTciIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNTEiLz48cmVjdCB4PSI1OCIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC43NSIvPjxyZWN0IHg9IjU5IiB5PSIyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjM0Ii8+PHJlY3QgeD0iNjAiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMjUiLz48cmVjdCB4PSI2MSIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC43NCIvPjxyZWN0IHg9IjYyIiB5PSIyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjMzIi8+PHJlY3QgeD0iNjMiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMjYiLz48cmVjdCB4PSI2NCIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC41OSIvPjxyZWN0IHg9IjY1IiB5PSIyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjQ1Ii8+PHJlY3QgeD0iNjYiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMzEiLz48cmVjdCB4PSI2NyIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC41MSIvPjxyZWN0IHg9IjY4IiB5PSIyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjUyIi8+PHJlY3QgeD0iNjkiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMzEiLz48cmVjdCB4PSI3MCIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC42MiIvPjxyZWN0IHg9IjcxIiB5PSIyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjI1Ii8+PHJlY3QgeD0iNzIiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNjYiLz48cmVjdCB4PSI3MyIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC41NSIvPjxyZWN0IHg9Ijc0IiB5PSIyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjU2Ii8+PHJlY3QgeD0iNzUiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMzgiLz48cmVjdCB4PSI3NiIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC43MSIvPjxyZWN0IHg9Ijc3IiB5PSIyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjE2Ii8+PHJlY3QgeD0iNzgiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNDMiLz48cmVjdCB4PSI3OSIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4zMCIvPjxyZWN0IHg9IjgwIiB5PSIyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjI5Ii8+PHJlY3QgeD0iODEiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMjUiLz48cmVjdCB4PSI4MiIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC41NiIvPjxyZWN0IHg9IjgzIiB5PSIyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjE4Ii8+PHJlY3QgeD0iODQiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMzEiLz48cmVjdCB4PSI4NSIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC41MCIvPjxyZWN0IHg9Ijg2IiB5PSIyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjY1Ii8+PHJlY3QgeD0iODciIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMzYiLz48cmVjdCB4PSI4OCIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC42NCIvPjxyZWN0IHg9Ijg5IiB5PSIyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjM3Ii8+PHJlY3QgeD0iOTAiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuODAiLz48cmVjdCB4PSI5MSIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC43MyIvPjxyZWN0IHg9IjkyIiB5PSIyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjg0Ii8+PHJlY3QgeD0iOTMiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNDYiLz48cmVjdCB4PSI5NCIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC43OCIvPjxyZWN0IHg9Ijk1IiB5PSIyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjI3Ii8+PHJlY3QgeD0iOTYiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNDEiLz48cmVjdCB4PSI5NyIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC41MCIvPjxyZWN0IHg9Ijk4IiB5PSIyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjI1Ii8+PHJlY3QgeD0iOTkiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNjgiLz48cmVjdCB4PSIwIiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjI5Ii8+PHJlY3QgeD0iMSIgeT0iMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC42MSIvPjxyZWN0IHg9IjIiIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMjgiLz48cmVjdCB4PSIzIiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjUwIi8+PHJlY3QgeD0iNCIgeT0iMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4zOSIvPjxyZWN0IHg9IjUiIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNTEiLz48cmVjdCB4PSI2IiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjQyIi8+PHJlY3QgeD0iNyIgeT0iMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC40NiIvPjxyZWN0IHg9IjgiIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNDMiLz48cmVjdCB4PSI5IiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjMyIi8+PHJlY3QgeD0iMTAiIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNjMiLz48cmVjdCB4PSIxMSIgeT0iMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4yNyIvPjxyZWN0IHg9IjEyIiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjQxIi8+PHJlY3QgeD0iMTMiIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNDMiLz48cmVjdCB4PSIxNCIgeT0iMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC40NiIvPjxyZWN0IHg9IjE1IiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjcyIi8+PHJlY3QgeD0iMTYiIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMzciLz48cmVjdCB4PSIxNyIgeT0iMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4yMCIvPjxyZWN0IHg9IjE4IiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjQ0Ii8+PHJlY3QgeD0iMTkiIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNTkiLz48cmVjdCB4PSIyMCIgeT0iMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC40MSIvPjxyZWN0IHg9IjIxIiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjMxIi8+PHJlY3QgeD0iMjIiIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNDYiLz48cmVjdCB4PSIyMyIgeT0iMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC41MiIvPjxyZWN0IHg9IjI0IiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjc5Ii8+PHJlY3QgeD0iMjUiIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNTEiLz48cmVjdCB4PSIyNiIgeT0iMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC41MCIvPjxyZWN0IHg9IjI3IiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjM1Ii8+PHJlY3QgeD0iMjgiIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNjUiLz48cmVjdCB4PSIyOSIgeT0iMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC40MyIvPjxyZWN0IHg9IjMwIiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjQwIi8+PHJlY3QgeD0iMzEiIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNjIiLz48cmVjdCB4PSIzMiIgeT0iMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4zMCIvPjxyZWN0IHg9IjMzIiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjQzIi8+PHJlY3QgeD0iMzQiIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNDIiLz48cmVjdCB4PSIzNSIgeT0iMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC40NiIvPjxyZWN0IHg9IjM2IiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjYyIi8+PHJlY3QgeD0iMzciIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNTUiLz48cmVjdCB4PSIzOCIgeT0iMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC41MSIvPjxyZWN0IHg9IjM5IiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjU4Ii8+PHJlY3QgeD0iNDAiIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNTMiLz48cmVjdCB4PSI0MSIgeT0iMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4yNSIvPjxyZWN0IHg9IjQyIiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjc1Ii8+PHJlY3QgeD0iNDMiIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNzMiLz48cmVjdCB4PSI0NCIgeT0iMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC40OCIvPjxyZWN0IHg9IjQ1IiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjQ5Ii8+PHJlY3QgeD0iNDYiIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuODEiLz48cmVjdCB4PSI0NyIgeT0iMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4xNiIvPjxyZWN0IHg9IjQ4IiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjcxIi8+PHJlY3QgeD0iNDkiIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMzQiLz48cmVjdCB4PSI1MCIgeT0iMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4zNiIvPjxyZWN0IHg9IjUxIiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjQ1Ii8+PHJlY3QgeD0iNTIiIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNjIiLz48cmVjdCB4PSI1MyIgeT0iMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4yNyIvPjxyZWN0IHg9IjU0IiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjU2Ii8+PHJlY3QgeD0iNTUiIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNTUiLz48cmVjdCB4PSI1NiIgeT0iMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC44MCIvPjxyZWN0IHg9IjU3IiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjU5Ii8+PHJlY3QgeD0iNTgiIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNDAiLz48cmVjdCB4PSI1OSIgeT0iMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4zOSIvPjxyZWN0IHg9IjYwIiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjU4Ii8+PHJlY3QgeD0iNjEiIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNDIiLz48cmVjdCB4PSI2MiIgeT0iMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC42OCIvPjxyZWN0IHg9IjYzIiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjI1Ii8+PHJlY3QgeD0iNjQiIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuODQiLz48cmVjdCB4PSI2NSIgeT0iMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC40OSIvPjxyZWN0IHg9IjY2IiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjI4Ii8+PHJlY3QgeD0iNjciIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNjciLz48cmVjdCB4PSI2OCIgeT0iMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4zMiIvPjxyZWN0IHg9IjY5IiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjg0Ii8+PHJlY3QgeD0iNzAiIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNTIiLz48cmVjdCB4PSI3MSIgeT0iMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC40NCIvPjxyZWN0IHg9IjcyIiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjQwIi8+PHJlY3QgeD0iNzMiIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNjQiLz48cmVjdCB4PSI3NCIgeT0iMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4yNiIvPjxyZWN0IHg9Ijc1IiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjczIi8+PHJlY3QgeD0iNzYiIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNDAiLz48cmVjdCB4PSI3NyIgeT0iMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4yMiIvPjxyZWN0IHg9Ijc4IiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjUxIi8+PHJlY3QgeD0iNzkiIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNTUiLz48cmVjdCB4PSI4MCIgeT0iMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4yNyIvPjxyZWN0IHg9IjgxIiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjM0Ii8+PHJlY3QgeD0iODIiIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNDciLz48cmVjdCB4PSI4MyIgeT0iMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4zNiIvPjxyZWN0IHg9Ijg0IiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjY3Ii8+PHJlY3QgeD0iODUiIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMzIiLz48cmVjdCB4PSI4NiIgeT0iMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC43NCIvPjxyZWN0IHg9Ijg3IiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjQ2Ii8+PHJlY3QgeD0iODgiIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuODQiLz48cmVjdCB4PSI4OSIgeT0iMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4yOSIvPjxyZWN0IHg9IjkwIiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjUxIi8+PHJlY3QgeD0iOTEiIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNDYiLz48cmVjdCB4PSI5MiIgeT0iMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4yOSIvPjxyZWN0IHg9IjkzIiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjgxIi8+PHJlY3QgeD0iOTQiIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNjAiLz48cmVjdCB4PSI5NSIgeT0iMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC40NCIvPjxyZWN0IHg9Ijk2IiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjMzIi8+PHJlY3QgeD0iOTciIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNTQiLz48cmVjdCB4PSI5OCIgeT0iMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC40MSIvPjxyZWN0IHg9Ijk5IiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjQxIi8+PHJlY3QgeD0iMCIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4zNiIvPjxyZWN0IHg9IjEiIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNDYiLz48cmVjdCB4PSIyIiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjM4Ii8+PHJlY3QgeD0iMyIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC40OSIvPjxyZWN0IHg9IjQiIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNjIiLz48cmVjdCB4PSI1IiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjI4Ii8+PHJlY3QgeD0iNiIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC41NCIvPjxyZWN0IHg9IjciIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNjEiLz48cmVjdCB4PSI4IiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjYyIi8+PHJlY3QgeD0iOSIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4zMyIvPjxyZWN0IHg9IjEwIiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjU2Ii8+PHJlY3QgeD0iMTEiIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMzEiLz48cmVjdCB4PSIxMiIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4xOSIvPjxyZWN0IHg9IjEzIiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjU1Ii8+PHJlY3QgeD0iMTQiIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNTgiLz48cmVjdCB4PSIxNSIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC41OCIvPjxyZWN0IHg9IjE2IiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjMzIi8+PHJlY3QgeD0iMTciIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMzIiLz48cmVjdCB4PSIxOCIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC41NSIvPjxyZWN0IHg9IjE5IiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjM4Ii8+PHJlY3QgeD0iMjAiIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNDciLz48cmVjdCB4PSIyMSIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4zNSIvPjxyZWN0IHg9IjIyIiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjU5Ii8+PHJlY3QgeD0iMjMiIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMjYiLz48cmVjdCB4PSIyNCIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4yOSIvPjxyZWN0IHg9IjI1IiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjM3Ii8+PHJlY3QgeD0iMjYiIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNDQiLz48cmVjdCB4PSIyNyIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4zNSIvPjxyZWN0IHg9IjI4IiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjMzIi8+PHJlY3QgeD0iMjkiIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMjkiLz48cmVjdCB4PSIzMCIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4zMiIvPjxyZWN0IHg9IjMxIiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjQwIi8+PHJlY3QgeD0iMzIiIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMjIiLz48cmVjdCB4PSIzMyIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4zMiIvPjxyZWN0IHg9IjM0IiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjIzIi8+PHJlY3QgeD0iMzUiIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMjUiLz48cmVjdCB4PSIzNiIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4zMyIvPjxyZWN0IHg9IjM3IiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjM1Ii8+PHJlY3QgeD0iMzgiIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMTkiLz48cmVjdCB4PSIzOSIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC42MiIvPjxyZWN0IHg9IjQwIiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjI3Ii8+PHJlY3QgeD0iNDEiIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMTEiLz48cmVjdCB4PSI0MiIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC40NCIvPjxyZWN0IHg9IjQzIiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjIwIi8+PHJlY3QgeD0iNDQiIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNDQiLz48cmVjdCB4PSI0NSIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC41OSIvPjxyZWN0IHg9IjQ2IiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjIwIi8+PHJlY3QgeD0iNDciIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMjUiLz48cmVjdCB4PSI0OCIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC41NSIvPjxyZWN0IHg9IjQ5IiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjI5Ii8+PHJlY3QgeD0iNTAiIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMjQiLz48cmVjdCB4PSI1MSIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4yMCIvPjxyZWN0IHg9IjUyIiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjQ5Ii8+PHJlY3QgeD0iNTMiIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMzMiLz48cmVjdCB4PSI1NCIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4zNyIvPjxyZWN0IHg9IjU1IiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjMzIi8+PHJlY3QgeD0iNTYiIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNjIiLz48cmVjdCB4PSI1NyIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4yOSIvPjxyZWN0IHg9IjU4IiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjU0Ii8+PHJlY3QgeD0iNTkiIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMzQiLz48cmVjdCB4PSI2MCIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4zOCIvPjxyZWN0IHg9IjYxIiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjUzIi8+PHJlY3QgeD0iNjIiIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMzMiLz48cmVjdCB4PSI2MyIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC41OCIvPjxyZWN0IHg9IjY0IiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjUxIi8+PHJlY3QgeD0iNjUiIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMjkiLz48cmVjdCB4PSI2NiIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC41NiIvPjxyZWN0IHg9IjY3IiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjQ4Ii8+PHJlY3QgeD0iNjgiIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNTciLz48cmVjdCB4PSI2OSIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4zNCIvPjxyZWN0IHg9IjcwIiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjM1Ii8+PHJlY3QgeD0iNzEiIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMzgiLz48cmVjdCB4PSI3MiIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4zNyIvPjxyZWN0IHg9IjczIiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjMyIi8+PHJlY3QgeD0iNzQiIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNTQiLz48cmVjdCB4PSI3NSIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4zNCIvPjxyZWN0IHg9Ijc2IiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjM3Ii8+PHJlY3QgeD0iNzciIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMjciLz48cmVjdCB4PSI3OCIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4yMiIvPjxyZWN0IHg9Ijc5IiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjU2Ii8+PHJlY3QgeD0iODAiIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNDUiLz48cmVjdCB4PSI4MSIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4yMCIvPjxyZWN0IHg9IjgyIiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjIyIi8+PHJlY3QgeD0iODMiIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMjAiLz48cmVjdCB4PSI4NCIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4zNyIvPjxyZWN0IHg9Ijg1IiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjU0Ii8+PHJlY3QgeD0iODYiIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNTQiLz48cmVjdCB4PSI4NyIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC41MSIvPjxyZWN0IHg9Ijg4IiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjUxIi8+PHJlY3QgeD0iODkiIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMjYiLz48cmVjdCB4PSI5MCIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4yMiIvPjxyZWN0IHg9IjkxIiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjM0Ii8+PHJlY3QgeD0iOTIiIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuNTEiLz48cmVjdCB4PSI5MyIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4xOSIvPjxyZWN0IHg9Ijk0IiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjI5Ii8+PHJlY3QgeD0iOTUiIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMTIiLz48cmVjdCB4PSI5NiIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4zMiIvPjxyZWN0IHg9Ijk3IiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBvcGFjaXR5PSIwLjMyIi8+PHJlY3QgeD0iOTgiIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIG9wYWNpdHk9IjAuMzkiLz48cmVjdCB4PSI5OSIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgb3BhY2l0eT0iMC4yNiIvPjwvc3ZnPg=="); }
+      .veil {
+        background-color:currentColor; -webkit-text-fill-color:transparent; opacity:.66; word-break:break-all; user-select:none; pointer-events:none;
+        -webkit-box-decoration-break:clone; box-decoration-break:clone;
+        -webkit-mask:var(--screen) var(--shift) 50% / 18em .86em repeat-x;
+        mask:var(--screen) var(--shift) 50% / 18em .86em repeat-x;
+      }
+      strong .veil, h1 .veil, h2 .veil, h3 .veil, b .veil {opacity:.85}
+      .msg-placeholder {font-size:16px; color:var(--ink-3); min-height:28px}
+      .btn[aria-disabled], .copy:disabled {cursor:default;opacity:1}
+      .btn[aria-disabled]:hover {opacity:1}
+      .composer[inert] {pointer-events:none}
+      @media (max-width: 860px) { footer {margin-top:32px} }
+      @media (forced-colors:active) { .veil {forced-color-adjust:none} }
     </style>
     <noscript>
       <style>
-        .rail, .topbar, .tabbar, .chips, .hint, .back, .composer, .copy { display: none; }
+        .rail, .topbar, .tabbar, .home-index, .hint, .back, .composer, .copy { display: none; }
         main { margin: 0 auto; }
         .view { display: block; }
         .hero, .page { min-height: 0; }
@@ -322,12 +351,12 @@
     </noscript>
   </head>
   <body>
-    <!-- 图标都是这里自己画的：线条图标 + 粉色填充的双色小图标 -->
+    <a class="skip-link" aria-label="跳至正文" href="#top"><bdi class="veil" aria-hidden="true" style="--shift:-0.8em">＊＊＊＊</bdi></a>
+
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
       <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h13M4 17h9" /></symbol>
       <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" /></symbol>
       <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" /></symbol>
-      <symbol id="i-pen" viewBox="0 0 24 24"><path d="M15 5l4 4L9 19H5v-4z" /><path d="M13 7l4 4" /></symbol>
       <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2" /><path d="m4.5 7 7.5 6 7.5-6" /></symbol>
       <symbol id="d-home" viewBox="0 0 24 24"><path style="fill: var(--duo)" d="M5 10.5 12 4.5l7 6V19a1 1 0 0 1-1 1h-3.5v-5.5h-5V20H6a1 1 0 0 1-1-1z" /><path d="M3.5 11.8 12 4.5l8.5 7.3M5 10.5V19a1 1 0 0 0 1 1h3.5v-5.5h5V20H18a1 1 0 0 0 1-1v-8.5" /></symbol>
       <symbol id="d-user" viewBox="0 0 24 24"><path style="fill: var(--duo)" d="M5 20c.9-3.7 3.6-5.6 7-5.6s6.1 1.9 7 5.6z" /><circle style="fill: var(--duo)" cx="12" cy="8.3" r="3.6" /><circle cx="12" cy="8.3" r="3.6" /><path d="M5 20c.9-3.7 3.6-5.6 7-5.6s6.1 1.9 7 5.6z" /></symbol>
@@ -341,17 +370,17 @@
       <button class="round close-nav" type="button" aria-label="关闭导航">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
       </button>
-      <a class="brand" href="#"><span class="disc"><img loading="lazy" decoding="async" src="/img/fish-12.png" alt="" /></span><b>白鱼</b></a>
+      <a class="brand" href="#" aria-label="主页"><span class="disc"><img loading="lazy" decoding="async" src="/img/fish-12.png" alt="" /></span><b><bdi class="veil" aria-hidden="true" style="--shift:-7.2em">＊＊</bdi></b></a>
       <nav class="nav">
-        <a class="on" href="#"><svg class="duo"><use href="#d-home" /></svg><span>首页<small>yujielin.uk</small></span></a>
-        <a href="#about"><svg class="duo"><use href="#d-user" /></svg>关于我</a>
-        <a href="#now"><svg class="duo"><use href="#d-grid" /></svg>最近在做</a>
-        <a href="#yubai"><svg class="duo"><use href="#d-star" /></svg>余白</a>
-        <a href="#letter"><svg class="duo"><use href="#d-mail" /></svg>写信</a>
+        <a class="on" href="#" aria-label="主页"><svg class="duo"><use href="#d-home" /></svg><span><bdi class="veil" aria-hidden="true" style="--shift:-3.6em">＊＊</bdi><small><bdi class="veil" aria-hidden="true" style="--shift:-11.8em">＊＊＊＊＊＊</bdi></small></span></a>
+        <a href="#about" aria-label="介绍"><svg class="duo"><use href="#d-user" /></svg><bdi class="veil" aria-hidden="true" style="--shift:-9.4em">＊＊＊</bdi></a>
+        <a href="#now" aria-label="动态"><svg class="duo"><use href="#d-grid" /></svg><bdi class="veil" aria-hidden="true" style="--shift:-2.4em">＊＊＊＊</bdi></a>
+        <a href="#yubai" aria-label="角色"><svg class="duo"><use href="#d-star" /></svg><bdi class="veil" aria-hidden="true" style="--shift:-11.6em">＊＊</bdi></a>
+        <a href="#letter" aria-label="联系"><svg class="duo"><use href="#d-mail" /></svg><bdi class="veil" aria-hidden="true" style="--shift:-15.2em">＊＊</bdi></a>
       </nav>
       <div class="me">
-        <div class="avatar" aria-hidden="true">鱼</div>
-        <div><span>白鱼</span><small>新主页慢慢搭建中</small></div>
+        <div class="avatar" aria-hidden="true"><bdi class="veil" aria-hidden="true" style="--shift:-12.6em">＊</bdi></div>
+        <div><span><bdi class="veil" aria-hidden="true" style="--shift:-15.4em">＊＊</bdi></span><small><bdi class="veil" aria-hidden="true" style="--shift:-0.4em">＊＊＊＊＊＊＊＊</bdi></small></div>
       </div>
     </aside>
     <div class="scrim" id="scrim"></div>
@@ -361,201 +390,125 @@
       <button class="round" id="menu" aria-label="打开导航" aria-controls="rail" aria-expanded="false">
         <svg class="icon"><use href="#i-menu" /></svg>
       </button>
-      <b id="ptitle">白鱼</b>
-      <a class="round" href="#letter" aria-label="写信"><svg class="icon"><use href="#i-pen" /></svg></a>
+      <b id="ptitle"><bdi class="veil" aria-hidden="true" style="--shift:-13.0em">＊＊</bdi></b>
     </header>
 
-    <main id="top">
+    <main id="top" tabindex="-1">
       <div class="wrap">
-        <div class="view" data-view="home" data-title="首页">
+        <div class="view" data-view="home">
         <div class="hero">
           <div class="koi">
             <picture>
               <source srcset="/img/hero-fish.webp" type="image/webp" />
-              <img fetchpriority="high" src="/img/hero-fish.png" alt="一条白身子、酒红色长鳍的小鱼" width="1100" height="534" />
+              <img fetchpriority="high" src="/img/hero-fish.png" alt="水墨鱼" width="1100" height="534" />
             </picture>
           </div>
-          <span class="badge"><i></i>新主页慢慢搭建中</span>
-          <h1 class="greet"><span id="hello">你好，这里是白鱼</span></h1>
+          <span class="badge"><i></i><bdi class="veil" aria-hidden="true" style="--shift:-11.0em">＊＊＊＊＊＊＊＊</bdi></span>
+          <h1 class="greet" aria-label="主页"><span id="hello"><bdi class="veil" aria-hidden="true" style="--shift:-14.6em">＊＊＊＊＊＊＊＊＊</bdi></span></h1>
 
-          <form class="composer" id="note">
+          <div class="composer" id="note" inert>
             <div class="grow">
-              <label for="msg" class="sr">留言</label>
-              <textarea id="msg" rows="1" aria-describedby="mail-hint" placeholder="想对白鱼说点什么？"></textarea>
-              <span class="to" id="mail-hint"><svg class="icon"><use href="#i-mail" /></svg>在邮件应用中确认发送</span>
+              <div class="msg-placeholder"><bdi class="veil" aria-hidden="true" style="--shift:-9.4em">＊＊＊＊＊＊＊＊＊</bdi></div>
+              <span class="to" id="mail-hint"><svg class="icon"><use href="#i-mail" /></svg><bdi class="veil" aria-hidden="true" style="--shift:-15.8em">＊＊＊＊＊＊＊＊＊＊</bdi></span>
             </div>
-            <button class="send" type="submit" aria-label="在邮件应用中打开草稿" title="在邮件应用中打开草稿" disabled>
+            <button class="send" type="submit" aria-label="不可用" disabled>
               <svg class="icon"><use href="#i-up" /></svg>
             </button>
-          </form>
-          <div class="mail-help" id="mail-help" hidden>
-            <p role="status">请在邮件应用中确认发送。<br />如果没有打开，可以复制留言，寄到 <span>email@yujielin.uk</span></p>
-            <button class="copy" type="button" id="copy-msg">复制留言</button>
-            <button class="copy" type="button" data-copy-email>复制邮箱</button>
           </div>
-
-          <div class="chips">
-            <a class="chip" href="#about"><svg class="duo"><use href="#d-user" /></svg>关于我</a>
-            <a class="chip" href="#now"><svg class="duo"><use href="#d-grid" /></svg>最近在做</a>
-            <a class="chip" href="#yubai"><svg class="duo"><use href="#d-star" /></svg>看板娘余白</a>
-            <a class="chip" href="#letter"><svg class="duo"><use href="#d-mail" /></svg>写信</a>
-          </div>
-          <p class="hint">点一下空白处，会荡开一圈水波</p>
-        </div>
 
         </div>
 
-        <section class="view page" data-view="about" data-title="关于我">
-          <div class="head"><a class="round back" href="#" aria-label="回首页"><svg class="icon"><use href="#i-back" /></svg></a><span class="disc"><img loading="lazy" decoding="async" src="/img/fish-00.png" alt="" /></span><h2>关于我</h2><span class="note">草稿，之后再改</span></div>
+        <section class="home-index" aria-labelledby="home-index-title">
+          <h2 id="home-index-title"><bdi class="veil" aria-hidden="true" style="--shift:-14.0em">＊＊＊＊＊</bdi></h2>
+          <div class="home-index-grid">
+            <a class="home-lead" href="#about" aria-label="介绍">
+              <span><strong><bdi class="veil" aria-hidden="true" style="--shift:-11.0em">＊＊＊＊</bdi></strong><small><bdi class="veil" aria-hidden="true" style="--shift:-10.0em">＊＊＊＊＊＊＊＊＊＊＊＊＊</bdi></small></span>
+              <span class="home-arrow" aria-hidden="true">→</span>
+            </a>
+            <div class="home-side">
+              <a href="#now" aria-label="动态">
+                <span><strong><bdi class="veil" aria-hidden="true" style="--shift:-4.4em">＊＊＊＊</bdi></strong><small><bdi class="veil" aria-hidden="true" style="--shift:-1.4em">＊＊＊＊＊＊＊＊＊</bdi></small></span>
+                <span class="home-arrow" aria-hidden="true">→</span>
+              </a>
+              <a href="#yubai" aria-label="角色">
+                <span><strong><bdi class="veil" aria-hidden="true" style="--shift:-2.6em">＊＊</bdi></strong><small><bdi class="veil" aria-hidden="true" style="--shift:-3.0em">＊＊＊＊＊＊＊＊＊＊</bdi></small></span>
+                <span class="home-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </section>
+        <p class="hint"><bdi class="veil" aria-hidden="true" style="--shift:-9.6em">＊＊＊＊＊＊＊＊＊＊＊＊＊＊</bdi></p>
+        </div>
+
+        <section class="view page" data-view="about">
+          <div class="head"><a class="round back" href="#" aria-label="回首页"><svg class="icon"><use href="#i-back" /></svg></a><span class="disc"><img loading="lazy" decoding="async" src="/img/fish-00.png" alt="" /></span><h2><bdi class="veil" aria-hidden="true" style="--shift:-3.8em">＊＊＊</bdi></h2><span class="note"><bdi class="veil" aria-hidden="true" style="--shift:-2.4em">＊＊＊＊＊＊＊</bdi></span></div>
           <div class="card about">
-            <p class="bubble">我是白鱼。</p>
-            <p class="bubble me2">喜欢计算机和数学，也喜欢二次元，喜欢把生活记下来。</p>
-            <div class="tags"><span class="tag">计算机</span><span class="tag">数学</span><span class="tag">二次元</span><span class="tag">记录</span></div>
+            <p class="bubble"><bdi class="veil" aria-hidden="true" style="--shift:-4.0em">＊＊＊＊＊</bdi></p>
+            <p class="bubble me2"><bdi class="veil" aria-hidden="true" style="--shift:-13.0em">＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊</bdi></p>
+            <div class="tags"><span class="tag"><bdi class="veil" aria-hidden="true" style="--shift:-12.6em">＊＊＊</bdi></span><span class="tag"><bdi class="veil" aria-hidden="true" style="--shift:-3.2em">＊＊</bdi></span><span class="tag"><bdi class="veil" aria-hidden="true" style="--shift:-9.8em">＊＊＊</bdi></span><span class="tag"><bdi class="veil" aria-hidden="true" style="--shift:-15.2em">＊＊</bdi></span></div>
           </div>
         </section>
 
-        <section class="view page" data-view="now" data-title="最近在做">
-          <div class="head"><a class="round back" href="#" aria-label="回首页"><svg class="icon"><use href="#i-back" /></svg></a><span class="disc"><img loading="lazy" decoding="async" src="/img/fish-11.png" alt="" /></span><h2>最近在做</h2><span class="note">会慢慢多起来</span></div>
+        <section class="view page" data-view="now">
+          <div class="head"><a class="round back" href="#" aria-label="回首页"><svg class="icon"><use href="#i-back" /></svg></a><span class="disc"><img loading="lazy" decoding="async" src="/img/fish-11.png" alt="" /></span><h2><bdi class="veil" aria-hidden="true" style="--shift:-12.8em">＊＊＊＊</bdi></h2><span class="note"><bdi class="veil" aria-hidden="true" style="--shift:-6.8em">＊＊＊＊＊＊</bdi></span></div>
           <div class="grid">
-            <a class="tile" href="#">
+            <a class="tile" href="#" aria-label="主页">
               <div class="thumb"><div class="paper"><img loading="lazy" decoding="async" src="/img/fish-22.png" alt="" /></div></div>
-              <div class="body"><b>这个网站</b><p>从头重新做一版主页，就是你正在看的这页。</p><div class="meta">2026 年 12 月</div></div>
+              <div class="body"><b><bdi class="veil" aria-hidden="true" style="--shift:-14.6em">＊＊＊＊</bdi></b><p><bdi class="veil" aria-hidden="true" style="--shift:-4.6em">＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊</bdi></p><div class="meta"><bdi class="veil" aria-hidden="true" style="--shift:-9.6em">＊＊＊＊＊＊＊</bdi></div></div>
             </a>
             <div class="empty">
               <svg class="duo" viewBox="0 0 40 40"><use href="#d-plus" /></svg>
-              <b>还没想好</b>
-              <span>留个位置给下一件事。</span>
+              <b><bdi class="veil" aria-hidden="true" style="--shift:-1.6em">＊＊＊＊</bdi></b>
+              <span><bdi class="veil" aria-hidden="true" style="--shift:-1.2em">＊＊＊＊＊＊＊＊＊＊</bdi></span>
             </div>
           </div>
         </section>
 
-        <section class="view page" data-view="yubai" data-title="余白">
-          <div class="head"><a class="round back" href="#" aria-label="回首页"><svg class="icon"><use href="#i-back" /></svg></a><span class="disc"><img loading="lazy" decoding="async" src="/img/fish-12.png" alt="" /></span><h2>余白</h2><span class="note">原创角色</span></div>
+        <section class="view page" data-view="yubai">
+          <div class="head"><a class="round back" href="#" aria-label="回首页"><svg class="icon"><use href="#i-back" /></svg></a><span class="disc"><img loading="lazy" decoding="async" src="/img/fish-12.png" alt="" /></span><h2><bdi class="veil" aria-hidden="true" style="--shift:-14.8em">＊＊</bdi></h2><span class="note"><bdi class="veil" aria-hidden="true" style="--shift:-1.4em">＊＊＊＊</bdi></span></div>
           <div class="card yubai">
-            <div class="stand"><div><img loading="lazy" decoding="async" src="/img/fish-01.png" alt="" />立绘准备中</div></div>
+            <div class="stand"><div><img loading="lazy" decoding="async" src="/img/fish-01.png" alt="" /><bdi class="veil" aria-hidden="true" style="--shift:-4.6em">＊＊＊＊＊</bdi></div></div>
             <div>
-              <h3>余白</h3>
-              <p>我设计的原创角色。等画好了，就放在这里。</p>
+              <h3><bdi class="veil" aria-hidden="true" style="--shift:-1.4em">＊＊</bdi></h3>
+              <p><bdi class="veil" aria-hidden="true" style="--shift:-4.2em">＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊</bdi></p>
             </div>
           </div>
         </section>
 
-        <section class="view page" data-view="letter" data-title="写信">
-          <div class="head"><a class="round back" href="#" aria-label="回首页"><svg class="icon"><use href="#i-back" /></svg></a><span class="disc"><img loading="lazy" decoding="async" src="/img/fish-22.png" alt="" /></span><h2>写信</h2></div>
+        <section class="view page" data-view="letter">
+          <div class="head"><a class="round back" href="#" aria-label="回首页"><svg class="icon"><use href="#i-back" /></svg></a><span class="disc"><img loading="lazy" decoding="async" src="/img/fish-22.png" alt="" /></span><h2><bdi class="veil" aria-hidden="true" style="--shift:-7.4em">＊＊</bdi></h2></div>
           <div class="card letter">
-            <p>有话想说，可以给我发邮件。</p>
+            <p><bdi class="veil" aria-hidden="true" style="--shift:-7.0em">＊＊＊＊＊＊＊＊＊＊＊＊＊</bdi></p>
             <div class="mail-actions">
-              <a class="btn" id="mail-link" href="mailto:email@yujielin.uk"><svg class="icon"><use href="#i-mail" /></svg>email@yujielin.uk</a>
-              <button class="copy" type="button" data-copy-email>复制邮箱</button>
+              <a class="btn" id="mail-link" aria-disabled="true"><svg class="icon"><use href="#i-mail" /></svg><bdi class="veil" aria-hidden="true" style="--shift:-1.8em">＊＊＊＊＊＊＊＊＊</bdi></a>
+              <button class="copy" type="button" disabled><bdi class="veil" aria-hidden="true" style="--shift:-13.2em">＊＊＊＊</bdi></button>
             </div>
           </div>
         </section>
 
         <div class="sr" id="copy-status" role="status"></div>
-        <footer>© <span id="year">2026</span> 白鱼 · yujielin.uk</footer>
+        <footer><bdi class="veil" aria-hidden="true" style="--shift:-15.8em">＊＊＊＊＊＊＊＊＊＊＊＊</bdi></footer>
       </div>
     </main>
 
     <nav class="tabbar" aria-label="快捷导航">
       <span class="tab-ind instant" aria-hidden="true"></span>
-      <a class="on" href="#" aria-label="首页"><svg class="duo"><use href="#d-home" /></svg></a>
-      <a href="#about" aria-label="关于我"><svg class="duo"><use href="#d-user" /></svg></a>
-      <a href="#now" aria-label="最近在做"><svg class="duo"><use href="#d-grid" /></svg></a>
-      <a href="#yubai" aria-label="余白"><svg class="duo"><use href="#d-star" /></svg></a>
-      <a href="#letter" aria-label="写信"><svg class="duo"><use href="#d-mail" /></svg></a>
+      <a class="on" href="#" aria-label="主页"><svg class="duo"><use href="#d-home" /></svg></a>
+      <a href="#about" aria-label="介绍"><svg class="duo"><use href="#d-user" /></svg></a>
+      <a href="#now" aria-label="动态"><svg class="duo"><use href="#d-grid" /></svg></a>
+      <a href="#yubai" aria-label="角色"><svg class="duo"><use href="#d-star" /></svg></a>
+      <a href="#letter" aria-label="联系"><svg class="duo"><use href="#d-mail" /></svg></a>
     </nav>
 
     <script src="/fx.js" defer></script>
     <script>
-      // 按北京时间换问候语
-      ;(function () {
-        var h = Number(new Intl.DateTimeFormat('en-US', { hour: 'numeric', hour12: false, timeZone: 'Asia/Shanghai' }).format(new Date())) % 24
-        var word = h < 5 ? '夜深了' : h < 11 ? '早上好' : h < 14 ? '中午好' : h < 18 ? '下午好' : '晚上好'
-        document.getElementById('hello').textContent = word + '，这里是白鱼'
-        document.getElementById('year').textContent = new Date().getFullYear()
-      })()
 
-      // 留言框：有字才能发，发送时打开邮箱 App 并带上内容
-      ;(function () {
-        var form = document.getElementById('note')
-        var box = document.getElementById('msg')
-        var btn = form.querySelector('.send')
-        var help = document.getElementById('mail-help')
-        var mail = document.getElementById('mail-link')
-        var address = 'email@yujielin.uk'
-        var status = document.getElementById('copy-status')
-        function copyButton(button, getText, fallback) {
-          var label = button.textContent
-          var timer
-          button.addEventListener('click', async function () {
-            clearTimeout(timer)
-            try {
-              await navigator.clipboard.writeText(getText())
-              button.textContent = '已复制'
-            } catch {
-              fallback()
-              button.textContent = '请手动复制'
-            }
-            status.textContent = button.textContent
-            timer = setTimeout(function () {
-              button.textContent = label
-              status.textContent = ''
-            }, 2400)
-          })
-        }
-        document.querySelectorAll('[data-copy-email]').forEach(function (button) {
-          copyButton(button, function () { return address }, function () {
-            var range = document.createRange()
-            range.selectNodeContents(help.contains(button) ? help.querySelector('span') : mail)
-            var selection = window.getSelection()
-            selection.removeAllRanges()
-            selection.addRange(range)
-          })
-        })
-        copyButton(document.getElementById('copy-msg'), function () { return box.value }, function () {
-          box.focus()
-          box.select()
-        })
-        function grow() {
-          box.style.height = 'auto'
-          box.style.height = Math.min(box.scrollHeight, 220) + 'px'
-          btn.disabled = !box.value.trim()
-        }
-        box.addEventListener('input', function () {
-          help.hidden = true
-          grow()
-        })
-        window.addEventListener('pageshow', grow)
-        if (window.ResizeObserver) {
-          var lastWidth
-          new ResizeObserver(function (entries) {
-            var width = entries[0].contentRect.width
-            if (width && width !== lastWidth) grow()
-            lastWidth = width
-          }).observe(box)
-        }
-        box.addEventListener('keydown', function (e) {
-          if (!e.isComposing && e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
-            e.preventDefault()
-            form.requestSubmit()
-          }
-        })
-        form.addEventListener('submit', function (e) {
-          e.preventDefault()
-          var text = box.value.trim()
-          if (!text) return
-          help.hidden = false
-          location.href = 'mailto:' + address + '?subject=' + encodeURIComponent('来自 yujielin.uk 的留言') + '&body=' + encodeURIComponent(text)
-        })
-      })()
-
-      // 手机上的侧栏开关
       ;(function () {
         var btn = document.getElementById('menu')
         var rail = document.getElementById('rail')
         var close = rail.querySelector('.close-nav')
         var mobile = window.matchMedia('(max-width: 860px)')
-        var behind = document.querySelectorAll('.topbar, main, .tabbar')
+        var behind = document.querySelectorAll('.skip-link, .topbar, main, .tabbar')
         function set(open) {
           var wasOpen = document.body.classList.contains('open')
           document.body.classList.toggle('open', open)
@@ -577,16 +530,19 @@
         dismiss()
       })()
 
-      // 一页一页切换：网址后面的 #about 这种决定显示哪一页，浏览器的返回键也能用
       ;(function () {
         var views = document.querySelectorAll('.view')
         var links = document.querySelectorAll('.nav a, .tabbar a')
-        // 给每页里要浮上来的东西编上顺序
+
         views.forEach(function (v) {
-          var items = v.querySelectorAll('.koi, .badge, .greet, .composer, .chips, .hint, .head, .card, .grid > *')
+          var items = v.querySelectorAll('.head, .card, .grid > *')
           items.forEach(function (el, i) { el.classList.add('rv'); el.style.setProperty('--i', i) })
         })
-        function show() {
+        document.querySelector('.skip-link').addEventListener('click', function (e) {
+          e.preventDefault()
+          document.getElementById('top').focus()
+        })
+        function show(moveFocus) {
           var name = location.hash.replace('#', '') || 'home'
           var found = false
           views.forEach(function (v) {
@@ -601,22 +557,28 @@
             if (target === name) a.setAttribute('aria-current', 'page')
             else a.removeAttribute('aria-current')
           })
-          // 底栏选中块滑到当前那一格
+
           var ind = document.querySelector('.tab-ind')
           var act = document.querySelector('.tabbar a.on')
           if (ind && act) {
-            // 记录序号，具体像素由 CSS 根据当前屏宽计算，桌面隐藏底栏时也能定位。
+
             ind.style.setProperty('--tab-index', Array.from(document.querySelectorAll('.tabbar a')).indexOf(act))
             if (ind.classList.contains('instant')) requestAnimationFrame(function () { requestAnimationFrame(function () { ind.classList.remove('instant') }) })
           }
           var cur = document.querySelector('.view.on')
-          var t = cur && cur.dataset.title
-          document.getElementById('ptitle').textContent = name === 'home' ? '白鱼' : t
-          document.title = name === 'home' ? '白鱼' : t + ' · 白鱼'
+          var slot = document.querySelector('#ptitle .veil')
+          if (slot) slot.textContent = '＊'.repeat([2,3,4,2,2][Array.from(views).indexOf(cur)] || 2)
           window.scrollTo(0, 0)
+          if (moveFocus && cur) {
+            var heading = cur.querySelector('h1, h2')
+            if (heading) {
+              heading.setAttribute('tabindex', '-1')
+              heading.focus({ preventScroll: true })
+            }
+          }
         }
-        window.addEventListener('hashchange', show)
-        show()
+        window.addEventListener('hashchange', function () { show(true) })
+        show(false)
       })()
     </script>
   </body>
